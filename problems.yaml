@@ -15,15 +15,16 @@ fn_ato:
     The objectives are minimizing travel time and energy consumption. The evaluation
     takes several minutes, because the pipeline includes also a simulation.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - several minutes
   fidelity_levels: null
   implementations: null
   instances: null
   long_name: null
-  modality:
-  - unimodal
+  modality: null
   name: ATO
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 2
   references:
@@ -35,9 +36,10 @@ fn_ato:
     - Walter Sextro
     - Heike Trautmann
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/3795101.3805368
-    title: Multi-Objective Pipeline Optimisation and Configuration of Automatic Train Operation Trajectories
+    title: Multi-Objective Pipeline Optimisation and Configuration of Automatic Train
+      Operation Trajectories
     type: null
   source:
   - real-world
@@ -54,35 +56,40 @@ fn_building_spatial:
   - equality: null
     hard: 'yes'
     number: null
-    type: unknown
+    type: box
   - equality: null
     hard: 'yes'
     number: null
-    type: box
+    type: function
   description: Optimise the spatial layout of a building to minimise energy consumption
     for climate control and minimise the strain on the structure. Many hard constraints;
     mixed-variable (continuous+binary); expensive evaluations.
-  dynamic_type: null
+  dynamic_type:
+  - none
   evaluation_time:
-  - 1 second
-  - 40 seconds
+  - 1-40 seconds
   fidelity_levels: null
   implementations:
   - impl_bso_toolbox
   instances: null
+  language: null
+  links: null
   long_name: null
   modality: null
   name: Building spatial design
-  noise_type: null
+  noise_type: none
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - Koen van der Blom
     link:
-      type: null
+      type: handle
       url: https://hdl.handle.net/1887/81789
-    title: Building spatial design
-    type: null
+    title: Multi-Objective Mixed-Integer Evolutionary Algorithms for Building Spatial
+      Design
+    type: definition
+  requirements: null
   source:
   - real-world
   tags: null
@@ -96,45 +103,96 @@ fn_building_spatial:
       max: null
       min: 1
     type: continuous
+fn_cfd_based_non_premixed_burner_design:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: 'no'
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'no'
+    number: 1
+    type: box
+  - equality: null
+    hard: 'no'
+    number: 1
+    type: unknown
+  description: Change the length and width of a combustor optimizing the combustion
+    efficiency but keeping NOx emissions constrained.
+  dynamic_type:
+  - none
+  evaluation_time:
+  - 35-40 minutes
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_cfd_based_non_premixed_burner_design
+  instances: null
+  long_name: CFD-Based Non-Premixed Burner Design
+  modality: null
+  name: CFD-Based Non-Premixed Burner Design
+  noise_type:
+  - none
+  objectives: null
+  references:
+  - authors: []
+    link: null
+    title: 'P. S. Lima, P. R. S. dos Reis, A. Á. B. Santos, E. A. del R. Chanona,
+      and I. B. dos R. Nogueira, “Multi-fidelity Bayesian Optimization Framework for
+      CFD-Based Non-Premixed Burner Design,” Nov. 28, 2025, arXiv: arXiv:2511.23140.
+      doi: 10.48550/arXiv.2511.23140.'
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
 fn_convex_dtlz2:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of DTLZ2 with a convex Pareto front (instead of concave)
-  dynamic_type: null
+  dynamic_type: none
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   instances: null
+  language: null
+  links: null
   long_name: null
-  modality: null
+  modality:
+  - unimodal
   name: Convex DTLZ2
   noise_type: null
   objectives:
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
+    max: null
+    min: 2
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Himanshu Jain
     link:
       type: null
       url: https://doi.org/10.1109/TEVC.2013.2281535
-    title: Convex DTLZ2
+    title: 'An Evolutionary Many-Objective Optimization Algorithm Using Reference-Point-Based
+      Nondominated Sorting Approach, Part I: Solving Problems With Box Constraints'
     type: null
-  source: null
+  requirements: null
+  source:
+  - artificial
   tags: null
   type: problem
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 fn_emdo:
   allows_partial_evaluation: 'no'
@@ -142,34 +200,48 @@ fn_emdo:
   code_examples: null
   constraints:
   - equality: null
-    hard: yes
+    hard: 'yes'
     number: null
     type: box
-  - equality: null
-    hard: some
-    number: null
-    type: unknown
   - equality: null
     hard: 'yes'
-    number: 12
-    type: unknown
+    number: 10
+    type: function
   - equality: null
-    hard: yes
-    number: null
-    type: box
-  description: "# Goal\nFind a design of a synchronous electric motor for power steering
-    systems that minimizes costs and satisfies all constraints.\n\n# Motivation\n\
-    Challenging to find good solutions in a limited time.\n\n# Key Challenges\n* Time-consuming
-    solution evaluation\n* Highly-constrained problem\n* Constraints are multimodal\n\
-    \nThis is not an available problem, but could be interesting to show to researchers
-    which difficulties appear in real-world problems."
+    hard: 'no'
+    number: 2
+    type: function
+  description: '# Goal
+
+    Find a design of a synchronous electric motor for power steering systems that
+    minimizes costs and satisfies all constraints.
+
+
+    # Motivation
+
+    Challenging to find good solutions in a limited time.
+
+
+    # Key Challenges
+
+    * Time-consuming solution evaluation
+
+    * Highly-constrained problem
+
+    * Constraints are multimodal
+
+
+    This is not an available problem, but could be interesting to show to researchers
+    which difficulties appear in real-world problems.'
   dynamic_type: null
   evaluation_time:
   - 8 minutes
-  fidelity_levels: null
+  fidelity_levels: 1
   implementations:
   - impl_emdo
   instances: null
+  language: null
+  links: null
   long_name: Electric Motor Design Optimization
   modality:
   - multimodal
@@ -187,15 +259,16 @@ fn_emdo:
       type: null
       url: https://dis.ijs.si/tea/Publications/Tusar23Multistep.pdf
     title: A Multi-Step Evaluation Process in Electric Motor Design
-    type: null
+    type: definition
+  requirements: null
   source:
   - real-world
   tags: null
   type: problem
   variables:
-  - dim: 13
+  - dim: 12
     type: continuous
-  - dim: 13
+  - dim: 1
     type: integer
 fn_fleetopt:
   allows_partial_evaluation: 'yes'
@@ -205,12 +278,13 @@ fn_fleetopt:
   - equality: null
     hard: 'yes'
     number: null
-    type: unknown
+    type: function
   description: 'UK healthcare organisation fleet optimisation: reduce the fleet of
     non-emergency healthcare trip vehicles while still ensuring all trips can be covered.
     Bilevel: upper level 54 vars, lower level 13208 vars.'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - milliseconds to seconds
   fidelity_levels: null
   implementations: null
   instances: null
@@ -221,12 +295,16 @@ fn_fleetopt:
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Alexander E.I. Brownlee
+    - Sarah L. Thomson
+    - Rachael Oladapo
     link:
-      type: null
-      url: https://dl.acm.org/doi/abs/10.1145/3638530.3664137
-    title: FleetOpt
-    type: null
+      type: doi
+      url: https://doi.org/10.1145/3638530.3664137
+    title: 'A Bi-Level Approach to Vehicle Fleet Reduction: Successful Case Study
+      in Community Healthcare'
+    type: definition
   source:
   - real-world
   tags: null
@@ -241,17 +319,18 @@ fn_gasoline:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
     number: 5
-    type: unknown
+    type: function
   description: Multi-objective optimization to minimize fuel consumption and NOx emissions
     over a two-minute dynamic duty cycle, subject to five constraints (turbine inlet
     temperature, knock occurrences, peak cylinder pressure, peak cylinder pressure
     rise, total work). Seven decision variables cover hardware choices and engine
     control parameters.
   dynamic_type: null
-  evaluation_time: []
+  evaluation_time:
+  - hours
   fidelity_levels:
   - 1
   - 2
@@ -265,27 +344,41 @@ fn_gasoline:
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - João A. Duro
+    - Umud Esat Ozturk
+    - Daniel C. Oara
+    - Shaul Salomon
+    - Robert J. Lygoe
+    - Richard Burke
+    - Robin C. Purshouse
     link:
       type: null
       url: https://doi.org/10.1016/j.ejor.2022.08.032
-    title: Gasoline direct injection engine design
-    type: null
+    title: Methods for constrained optimization of expensive mixed-integer multi-objective
+      problems, with application to an internal combustion engine design problem
+    type: definition
   source:
   - real-world
   tags: null
   type: problem
   variables:
-  - dim: 7
+  - dim: 3
     type: continuous
-  - dim: 7
+  - dim: 4
     type: integer
 fn_invdeceptive_deceptive_rotell:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: null
+    number: null
+    type: box
+  description: 'Bi-objective mixed binary/continuous problem: one objective is an
+    (inverse) deceptive trap function over the binary variables, combined with a rotated
+    ellipsoid over the continuous variables.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -298,11 +391,15 @@ fn_invdeceptive_deceptive_rotell:
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - Krzysztof L. Sadowski
+    - Dirk Thierens
+    - Peter A. N. Bosman
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/3449726.3459521
-    title: Mixed-variable multi-objective test problems
+    title: Optimization of multi-objective mixed-integer problems with a model-based
+      evolutionary algorithm in a black-box setting
     type: null
   source:
   - artificial
@@ -321,52 +418,61 @@ fn_inverted_dtlz1:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of DTLZ1 with an inverted Pareto front
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
-  implementations: null
+  implementations:
+  - impl_pymoo
   instances: null
+  language: null
+  links: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
   name: Inverted DTLZ1
   noise_type: null
   objectives:
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
+  - max: null
+    min: 2
   references:
-  - authors: []
+  - authors:
+    - Himanshu Jain
+    - Kalyanmoy Deb
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1109/TEVC.2013.2281534
-    title: Inverted DTLZ1
-    type: null
-  source: null
+    title: 'An Evolutionary Many-Objective Optimization Algorithm Using Reference-Point
+      Based Nondominated Sorting Approach, Part II: Handling Constraints and Extending
+      to an Adaptive Approach'
+    type: definition
+  requirements: null
+  source:
+  - artificial
   tags: null
   type: problem
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 fn_jsec2019:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
     number: 22
-    type: unknown
-  description: expensive evaluations 3s; 22 constraints
+    type: function
+  description: Wind turbine (blade + tower) design using OpenMDAO/WISDEM; 32 continuous
+    variables, 22 inequality constraints, expensive evaluations (~3 s each); single-objective
+    (cost) and 5-objective variants
   dynamic_type: null
   evaluation_time:
   - 3s
@@ -374,15 +480,12 @@ fn_jsec2019:
   implementations:
   - impl_jsec2019
   instances: null
-  long_name: null
+  long_name: 'JPNSEC EC-Symposium 2019 Competition: Wind Turbine Design Optimization'
   modality: null
   name: JSEC2019
   noise_type: null
   objectives:
   - 1
-  - 2
-  - 3
-  - 4
   - 5
   references:
   - authors: []
@@ -398,29 +501,165 @@ fn_jsec2019:
   variables:
   - dim: 32
     type: continuous
+fn_layout_of_wind_farms:
+  allows_partial_evaluation: 'yes'
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: unknown
+  description: 'Optimizing a Wind Farm Layout: Input variables are coordinates of
+    the turbines (box-constraints). Constraint that they don''t overlap (hard constraint).
+    Optimize the overall power output from all wind turbines and with different wind
+    states. Use a simulation to evaluate a layout. It is expensive approx. 70 CPU
+    hours.'
+  dynamic_type:
+  - none
+  evaluation_time:
+  - 70 CPU hours
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_layout_of_wind_farms
+  instances: null
+  long_name: null
+  modality:
+  - multimodal
+  name: Layout of Wind Farms
+  noise_type:
+  - none
+  objectives: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://arxiv.org/abs/2302.01071
+    title: Layout of Wind Farms
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
+fn_materials_design:
+  allows_partial_evaluation: unknown
+  can_evaluate_objectives_independently: unknown
+  code_examples: null
+  constraints: []
+  description: 'Materials Design Optimization: Select appropriate material and microstructure
+    optimization for optimizing the light absorbing of a quasi-random solar cell.
+    Maximize light absorption by balancing the competing processes of light reflection
+    and scattering.Choose from 5 materials. Another material design problem can be
+    found here: https://github.com/clancyLab/NCM2018'
+  dynamic_type: null
+  evaluation_time:
+  - expensive simulation
+  fidelity_levels:
+  - 1
+  implementations:
+  - impl_materials_design
+  instances: null
+  long_name: null
+  modality: null
+  name: Materials Design
+  noise_type:
+  - none
+  objectives: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://www.nature.com/articles/s41598-020-60652-9
+    title: Materials Design
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: categorical
+  - dim: null
+    type: continuous
+fn_miprowa_millireactor_geometry_optimization:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: unknown
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: null
+    number: null
+    type: box
+  description: Optimizing the design of the mulireactor to achieve minimal stagnating
+    flow and mixing variance
+  dynamic_type:
+  - none
+  evaluation_time:
+  - 6.5 hours
+  fidelity_levels: null
+  implementations:
+  - impl_miprowa_millireactor_geometry_optimization
+  instances: null
+  long_name: Miprowa millireactor design optimization
+  modality: null
+  name: Miprowa millireactor geometry optimization
+  noise_type: null
+  objectives: null
+  references:
+  - authors: []
+    link: null
+    title: Begall, M. J., Schweidtmann, A. M., Mhamdi, A., & Mitsos, A. (2023). Geometry
+      optimization of a continuous millireactor via CFD and Bayesian optimization.
+      Computers & chemical engineering, 171, 108140.
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
 fn_onemax_sphere_deceptive_rotell:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: Bi-objective mixed binary/continuous benchmark from the MO-GAMBIT paper
+    (Sadowski et al., GECCO 2021 Companion). It pairs a separable function (OneMax
+    on the binary variables + Sphere on the continuous variables) with a dependent
+    function (Deceptive Trap on the binary variables + Rotated Ellipsoid on the continuous
+    variables).
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   instances: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
   name: Onemax+Sphere / DeceptiveTrap+RotatedEllipsoid
   noise_type: null
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - Krzysztof L. Sadowski
+    - Dirk Thierens
+    - Peter A. N. Bosman
     link:
       type: null
       url: https://doi.org/10.1145/3449726.3459521
-    title: Mixed-variable multi-objective test problems
+    title: Optimization of multi-objective mixed-integer problems with a model-based
+      evolutionary algorithm in a black-box setting
     type: null
   source:
   - artificial
@@ -440,7 +679,10 @@ fn_onemax_sphere_zeromax_sphere:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: Bi-objective mixed-integer (discrete + continuous) benchmark used to
+    test MO-GAMBIT, combining OneMax/ZeroMax on discrete variables with Sphere on
+    continuous variables. The test functions vary in the discrete/continuous composition
+    and in the strength of dependencies between variables.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -453,11 +695,15 @@ fn_onemax_sphere_zeromax_sphere:
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - Krzysztof L. Sadowski
+    - Dirk Thierens
+    - Peter A. N. Bosman
     link:
       type: null
       url: https://doi.org/10.1145/3449726.3459521
-    title: Onemax+Sphere / Zeromax+Sphere
+    title: Optimization of multi-objective mixed-integer problems with a model-based
+      evolutionary algorithm in a black-box setting
     type: null
   source:
   - artificial
@@ -472,18 +718,104 @@ fn_onemax_sphere_zeromax_sphere:
       max: null
       min: 1
     type: continuous
+fn_optimal_sensor_placement_concrete_frame:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: 'no'
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: 1
+    type: unknown
+  description: Select sensor locations from a set of options. Here, the goal is to
+    optimize structural damage prediction (but can be arbitrary)
+  dynamic_type:
+  - none
+  evaluation_time:
+  - minutes to hours
+  fidelity_levels:
+  - 1
+  implementations:
+  - impl_optimal_sensor_placement_concrete_frame
+  instances: null
+  long_name: Optimal sensor placement for structural damage segmentation
+  modality: null
+  name: Optimal Sensor Placement - concrete frame
+  noise_type: null
+  objectives: null
+  references:
+  - authors: []
+    link: null
+    title: Sajedi, S., & Liang, X. (2022). Deep generative Bayesian optimization for
+      sensor placement in structural health monitoring. Computer‐Aided Civil and Infrastructure
+      Engineering, 37(9), 1109-1127.
+    type: null
+  source:
+  - artificial
+  tags:
+  - form-submission
+  type: problem
+  variables:
+  - dim: null
+    type: binary
+fn_optimization_of_milireactor:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: 'no'
+  code_examples: null
+  constraints: []
+  description: Polymerization processes in the (specialty) chemical industry increasingly
+    rely on continuous flow processing. Continuous polymerization reactors are promising,
+    because their large surface to volume ratio allows for faster heat removal and
+    better temperature control than batch reactors. Furthermore, this ratio can be
+    kept constant during scaleup, reducing the need for pilot stages making it easier
+    to go from lab- to production scale. However, continuous polymerization reactors,
+    especially milli-scale reactors with internal mixing elements, can be highly complex
+    devices, which can be difficult to characterize experimentally, as many of their
+    properties are not readily available via measurements. Additionally, their small
+    size renders them especially prone to fouling
+  dynamic_type:
+  - none
+  evaluation_time:
+  - 6.6 hours
+  fidelity_levels: null
+  implementations:
+  - impl_optimization_of_milireactor
+  instances: null
+  long_name: Optimization of milireactor
+  modality: null
+  name: Optimization of milireactor
+  noise_type:
+  - none
+  objectives: null
+  references:
+  - authors: []
+    link: null
+    title: 'M. J. Begall, A. M. Schweidtmann, A. Mhamdi, and A. Mitsos, “Geometry
+      optimization of a continuous millireactor via CFD and Bayesian optimization,”
+      Computers & Chemical Engineering, vol. 171, p. 108140, Mar. 2023, doi: 10.1016/j.compchemeng.2023.108140.'
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
 fn_radar_waveform:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
     number: null
-    type: unknown
-  description: null
+    type: box
+  description: Choose 4-12 pulse repetition intervals for a pulse-Doppler (fire-control)
+    radar to trade off range/Doppler ambiguity resolution, blind zones and dwell time;
+    9 objectives.
   dynamic_type: null
-  evaluation_time: []
+  evaluation_time:
+  - milliseconds
   fidelity_levels: null
   implementations:
   - impl_radar_waveform
@@ -495,12 +827,13 @@ fn_radar_waveform:
   objectives:
   - 9
   references:
-  - authors: []
+  - authors:
+    - Evan J. Hughes
     link:
       type: null
       url: https://doi.org/10.1007/978-3-540-70928-2_53
-    title: Radar waveform design
-    type: null
+    title: Radar Waveform Optimisation as a Many-Objective Application Benchmark
+    type: definition
   source:
   - real-world
   tags: null
@@ -510,6 +843,137 @@ fn_radar_waveform:
       max: 12
       min: 4
     type: integer
+fn_shape_optimization_of_a_lid_driven_cavity:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: 'no'
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: 1
+    type: unknown
+  description: '"Consider an incompressible two-dimensional cavity flow, where all
+    walls are at rest except the upper wall (lid) which moves with the constant velocity
+    U0 in the positive horizontal direction, x. The aim is to optimize the shape of
+    the left and right walls so that the energy dissipation is either minimized or
+    maximized with the constraint of keeping the total volume of the fluid confined
+    in the cavity fixed and also retain the length and position of the upper and lower
+    walls. Therefore, the objective is to find the wall shape which either minimizes
+    or maximizes"'
+  dynamic_type:
+  - none
+  evaluation_time: []
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_shape_optimization_of_a_lid_driven_cavity
+  instances: null
+  long_name: null
+  modality: null
+  name: Shape optimization of a lid-driven cavity
+  noise_type:
+  - none
+  - though potentially one shall revise the meshing algorithm.
+  objectives: null
+  references: null
+  source:
+  - real-world
+  tags:
+  - form-submission
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
+fn_simulation_driven_antenna_design:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: unknown
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: null
+    number: null
+    type: box
+  description: 'Simulation-Driven Antenna Design Optimization: One scalar merit function
+    encoding the design specifications (gain, voltage standing wave ratio,..) calculated
+    by using a high-fidelity EM simulator of the antenna under design. The decision
+    variables are designable parameters like geometry parameters and they are box-constrained.'
+  dynamic_type: null
+  evaluation_time:
+  - expensive
+  fidelity_levels:
+  - 1
+  implementations:
+  - impl_simulation_driven_antenna_design
+  instances: null
+  long_name: null
+  modality: null
+  name: Simulation-Driven Antenna Design
+  noise_type: null
+  objectives: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://ieeexplore.ieee.org/abstract/document/9298949
+    title: Simulation-Driven Antenna Design
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
+fn_transverse_bending_under_pole_impact:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: 1
+    type: box
+  - equality: null
+    hard: 'yes'
+    number: 1
+    type: unknown
+  description: A beam, simply supported at both ends, is struck laterally by a rigid
+    pole, mimicking side-pole crash tests. The objective is to minimize intrusion,
+    defined as the maximal dynamic displacement of the impactor before rebound, subject
+    to a volume constraint of at most 50% of the design domain. The design is parameterized
+    by a level-set function with 15 variables, mapped onto an LS-Dyna mesh of 1,600
+    eight-node solid elements with piecewise linear plasticity. Void elements are
+    deleted from the mesh, and the out-of-plane (z) direction is fixed.
+  dynamic_type:
+  - none
+  evaluation_time:
+  - 2 minutes
+  fidelity_levels:
+  - 1
+  implementations:
+  - impl_transverse_bending_under_pole_impact
+  instances: null
+  long_name: null
+  modality: null
+  name: Transverse bending under pole impact
+  noise_type:
+  - none
+  objectives: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: http://www.sciencedirect.com/science/article/pii/S0045782519300726
+    title: Transverse bending under pole impact
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: problem
+  variables:
+  - dim: null
+    type: continuous
 gen_beacon:
   allows_partial_evaluation: 'no'
   can_evaluate_objectives_independently: null
@@ -517,7 +981,7 @@ gen_beacon:
   constraints:
   - equality: null
     hard: 'yes'
-    number: 0
+    number: null
     type: box
   description: Generator for bi-objective benchmark problems with explicitly controlled
     correlations in continuous spaces. Multimodal with random structure.
@@ -537,11 +1001,15 @@ gen_beacon:
   objectives:
   - 2
   references:
-  - authors: []
+  - authors:
+    - Samuel Tebbet
+    - George De Ath
+    - Tinkle Chugh
     link:
-      type: null
-      url: https://dl.acm.org/doi/10.1145/3712255.3734303
-    title: BEACON
+      type: doi
+      url: https://doi.org/10.1145/3712255.3734303
+    title: 'BEACON: Continuous Bi-objective Benchmark problems with Explicit Adjustable
+      COrrelatioN control'
     type: null
   source:
   - artificial
@@ -564,7 +1032,8 @@ gen_bono_bench:
   description: Bi-objective problem generator and suite with scalable continuous decision
     space. Features complex problem properties and Pareto front approximations with
     error guarantees for the hypervolume and exact R2 indicators.
-  dynamic_type: null
+  dynamic_type:
+  - none
   evaluation_time: []
   fidelity_levels: null
   implementations:
@@ -573,11 +1042,22 @@ gen_bono_bench:
   long_name: Bi-objective Numerical Optimization Benchmark
   modality:
   - multimodal
+  - unimodal
   name: BONO-Bench
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 2
-  references: null
+  references:
+  - authors:
+    - Lennart Schäpermeier
+    - Pascal Kerschke
+    link:
+      type: arxiv
+      url: https://arxiv.org/abs/2601.16970
+    title: 'BONO-Bench: A Comprehensive Test Suite for Bi-objective Numerical Optimization
+      with Traceable Pareto Sets'
+    type: definition
   source:
   - artificial
   tags: null
@@ -585,7 +1065,7 @@ gen_bono_bench:
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 gen_ealain:
   allows_partial_evaluation: null
@@ -609,24 +1089,21 @@ gen_ealain:
   long_name: null
   modality: null
   name: Ealain
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   references:
-  - authors: []
+  - authors:
+    - Quentin Renau
+    - Johann Dreo
+    - Emma Hart
     link:
       type: null
       url: https://doi.org/10.1145/3638530.3654299
-    title: Ealain
+    title: 'Ealain: A Camera Simulation Tool to Generate Instances for Multiple Classes
+      of Optimisation Problem'
     type: null
   source:
   - real-world-like
@@ -645,34 +1122,48 @@ gen_ealain:
       max: null
       min: 1
     type: integer
-  - dim:
-      max: null
-      min: 1
-    type: binary
 gen_gnbg:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Generator counterpart of GNBG.
-  dynamic_type: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Generalized Numerical Benchmark Generator: generates single-objective,
+    box-constrained, continuous instances from one parametric baseline function, with
+    controllable modality, number of components, conditioning, variable interaction
+    (rotation), basin linearity, symmetry and deception. The paper also provides a
+    fixed suite of 24 instances.'
+  dynamic_type:
+  - none
   evaluation_time: []
   fidelity_levels: null
   implementations:
   - impl_gnbg
   instances: null
-  long_name: null
-  modality: null
+  long_name: Generalized Numerical Benchmark Generator
+  modality:
+  - multimodal
+  - unimodal
   name: GNBG
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Danial Yazdani
+    - Mohammad Nabi Omidvar
+    - Delaram Yazdani
+    - Kalyanmoy Deb
+    - Amir H. Gandomi
     link:
       type: null
       url: https://arxiv.org/abs/2312.07083
-    title: GNBG
+    title: 'GNBG: A Generalized and Configurable Benchmark Generator for Continuous
+      Numerical Optimization'
     type: null
   source:
   - artificial
@@ -687,27 +1178,51 @@ gen_gnbg_ii:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Generator counterpart of GNBG-II.
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'GNBG-II: second version of the Generalized Numerical Benchmark Generator.
+    A single parametric baseline function whose parameters control modality, conditioning,
+    symmetry, variable interaction, deceptiveness and basin linearity. Used to generate
+    the 24-instance GECCO/CEC 2025 competition suite.'
   dynamic_type: null
   evaluation_time: []
   fidelity_levels: null
   implementations:
-  - impl_iohgnbg
   - impl_gnbg_ii
+  - impl_iohgnbg
   instances: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: GNBG-II
   noise_type: null
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - D. Yazdani
+    - M. N. Omidvar
+    - D. Yazdani
+    - K. Deb
+    - A. H. Gandomi
+    link:
+      type: arxiv
+      url: https://arxiv.org/abs/2312.07083
+    title: 'GNBG: A Generalized and Configurable Benchmark Generator for Continuous
+      Numerical Optimization'
+    type: definition
+  - authors:
+    - Rohit Salgotra
+    - Amir H. Gandomi
+    - Kalyanmoy Deb
     link:
       type: null
-      url: https://dl.acm.org/doi/pdf/10.1145/3712255.3734271
-    title: GNBG-II
+      url: https://doi.org/10.1145/3712255.3734271
+    title: Numerical Global Optimization Competition on GNBG-II generated Test Suite
     type: null
   source:
   - artificial
@@ -723,20 +1238,26 @@ gen_gpd:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: some
     hard: some
     number: null
-    type: unknown
-  description: null
+    type: function
+  description: Parameterised generator of scalable many-objective problems (position-distance
+    paradigm) with tunable bias, deceptiveness, multimodality, robust vs non-robust
+    optima, Pareto-front shape (p-norm), dissimilar objectives and optional equality/inequality
+    constraints.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   instances: null
-  long_name: null
-  modality: null
+  long_name: Generalized Position-Distance (GPD) benchmark generator
+  modality:
+  - multimodal
+  - unimodal
   name: GPD
   noise_type:
+  - none
   - optional
   objectives:
   - 2
@@ -749,26 +1270,34 @@ gen_gpd:
   - 9
   - 10
   references:
-  - authors: []
+  - authors:
+    - Ivan Reinaldo Meneghini
+    - Marcos Antonio Alves
+    - António Gaspar-Cunha
+    - Frederico Gadelha Guimarães
     link:
       type: null
       url: https://doi.org/10.1016/j.asoc.2020.106139
-    title: GPD generator
-    type: null
-  source: null
+    title: Scalable and customizable benchmark problems for many-objective optimization
+    type: definition
+  source:
+  - artificial
   tags: null
   type: generator
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 gen_iohclustering:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Generator counterpart of the IOHClustering suite.
+  constraints: []
+  description: Generator counterpart of the IOHClustering suite. The objective is
+    the k-means mean squared error of k cluster centres on a (min-max normalised)
+    dataset; the landscape is multimodal with k! symmetric optima and neutral regions.
+    Problems can be built from any dataset.
   dynamic_type: null
   evaluation_time: []
   fidelity_levels: null
@@ -783,11 +1312,15 @@ gen_iohclustering:
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Diederick Vermetten
+    - Catalin-Viorel Dinu
+    - Marcus Gallagher
     link:
       type: null
       url: https://arxiv.org/pdf/2505.09233
-    title: IOHClustering
+    title: A Standardized Benchmark Set of Clustering Problem Instances for Comparing
+      Black-Box Optimizers
     type: null
   source:
   - artificial-from-real-data
@@ -796,35 +1329,48 @@ gen_iohclustering:
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 gen_ma_bbob:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Generator that creates affine combinations of BBOB functions
-  dynamic_type: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Generator that creates affine combinations of BBOB functions, with
+    a random shift placing the optimum uniformly in [-5,5]^d
+  dynamic_type:
+  - none
   evaluation_time: []
   fidelity_levels: null
   implementations:
-  - impl_ma_bbob
   - impl_iohexperimenter
+  - impl_ma_bbob
   instances: null
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: MA-BBOB
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Diederick Vermetten
+    - Furong Ye
+    - Thomas Bäck
+    - Carola Doerr
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/3673908
-    title: MA-BBOB
-    type: null
+    title: 'MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations
+      and Shifts'
+    type: definition
   source:
   - artificial
   tags: null
@@ -838,9 +1384,14 @@ gen_mpm2:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: nonlinear nonseparable nonsymmetric; scalable in terms of time to evaluate
-    the objective function
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Multimodal, irregular, nonlinear, non-separable, nonsymmetric landscapes;
+    tunable number of peaks, random or funnel topology, optional rotation, ellipse
+    or sphere peak shape; scalable in terms of time to evaluate the objective function
   dynamic_type: null
   evaluation_time: []
   fidelity_levels: null
@@ -855,13 +1406,15 @@ gen_mpm2:
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Simon Wessing
     link:
       type: null
-      url: https://ls11-www.cs.tu-dortmund.de/_media/techreports/tr15-01.pdf
-    title: MPM2 technical report TR15-01
+      url: https://web.archive.org/web/20231101182751/https://ls11-www.cs.tu-dortmund.de/_media/techreports/tr15-01.pdf
+    title: The Multiple Peaks Model 2
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: generator
   variables:
@@ -873,7 +1426,7 @@ gen_mubqp:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: tunable variable and objective dimensions; tunable density and correlation
     between objectives
   dynamic_type: null
@@ -884,30 +1437,27 @@ gen_mubqp:
   instances: null
   long_name: null
   modality:
-  - quadratic
   - multimodal
   name: mUBQP
   noise_type: null
   objectives:
-  - 1
   - 2
   - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   references:
-  - authors: []
+  - authors:
+    - Arnaud Liefooghe
+    - Sébastien Verel
+    - Jin-Kao Hao
     link:
       type: null
       url: https://doi.org/10.1016/j.asoc.2013.11.008
-    title: mUBQP benchmark
+    title: A hybrid metaheuristic for multiobjective unconstrained binary quadratic
+      programming
     type: null
-  source: null
-  tags: null
+  source:
+  - artificial
+  tags:
+  - quadratic
   type: generator
   variables:
   - dim:
@@ -915,10 +1465,10 @@ gen_mubqp:
       min: 1
     type: binary
 gen_puboi:
-  allows_partial_evaluation: 'no'
+  allows_partial_evaluation: unknown
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: A benchmark in which variable importance is tunable, based on the Walsh
     function.
   dynamic_type: null
@@ -928,17 +1478,21 @@ gen_puboi:
   - impl_puboi
   instances: null
   long_name: Polynomial Unconstrained Binary Optimization with tunable importance
-  modality: null
+  modality:
+  - multimodal
   name: PUBOi
   noise_type: null
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Sara Tari
+    - Sébastien Verel
+    - Mahmoud Omidvar
     link:
       type: null
       url: https://link.springer.com/chapter/10.1007/978-3-031-04148-8_12
-    title: PUBOi
+    title: 'PUBOi: A Tunable Benchmark with Variable Importance'
     type: null
   source:
   - artificial
@@ -953,7 +1507,7 @@ gen_randoptgen:
   allows_partial_evaluation: 'no'
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: A Unified Random Problem Generator for Single- and Multi-Objective
     Optimization Problems with Mixed-Variable Input Spaces.
   dynamic_type: null
@@ -966,20 +1520,23 @@ gen_randoptgen:
   long_name: RandOptGen
   modality:
   - multimodal
+  - unimodal
   name: RandOptGen
   noise_type: null
   objectives:
   - 1
   - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
-  references: null
+  references:
+  - authors:
+    - Moritz Vinzent Seiler
+    - Oliver Ludger Preuß
+    - Heike Trautmann
+    link:
+      type: null
+      url: https://doi.org/10.1145/3712256.3726478
+    title: 'RandOptGen: A Unified Random Problem Generator for Single- and Multi-Objective
+      Optimization Problems with Mixed-Variable Input Spaces'
+    type: definition
   source:
   - artificial
   tags: null
@@ -988,7 +1545,7 @@ gen_randoptgen:
   - dim:
       max: null
       min: 1
-    type: binary
+    type: categorical
   - dim:
       max: null
       min: 1
@@ -997,19 +1554,18 @@ gen_randoptgen:
       max: null
       min: 1
     type: integer
-  - dim:
-      max: null
-      min: 1
-    type: binary
 gen_rho_mnk_landscapes:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: tunable variable and objective dimensions; tunable multimodality and
-    correlation between objectives
+  constraints: []
+  description: 'Tunable variable and objective dimensions; tunable multimodality and
+    correlation between objectives. Parameters: N (number of bits), K (epistasis,
+    controls ruggedness/multimodality), M (number of objectives) and rho (correlation
+    between objectives, rho >= -1/(M-1)).'
   dynamic_type: null
-  evaluation_time: []
+  evaluation_time:
+  - negligible
   fidelity_levels: null
   implementations:
   - impl_mocobench
@@ -1020,7 +1576,6 @@ gen_rho_mnk_landscapes:
   name: ρMNK-Landscapes
   noise_type: null
   objectives:
-  - 1
   - 2
   - 3
   - 4
@@ -1031,13 +1586,19 @@ gen_rho_mnk_landscapes:
   - 9
   - 10
   references:
-  - authors: []
+  - authors:
+    - Sébastien Verel
+    - Arnaud Liefooghe
+    - Laetitia Jourdan
+    - Clarisse Dhaenens
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1016/j.ejor.2012.12.019
-    title: On the design of multi-objective evolutionary algorithms based on NK-landscapes
+    title: 'On the structure of multiobjective combinatorial search space: MNK-landscapes
+      with correlated objectives'
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: generator
   variables:
@@ -1049,9 +1610,12 @@ gen_rho_mtsp:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: tunable variable and objective dimensions; tunable instance type (euclidean/random);
-    tunable correlation between objectives
+  constraints: []
+  description: 'Multi-objective TSP generator with tunable correlation rho between
+    objectives, number of objectives M, number of cities N and random seed. Four instance
+    types: RUE (random uniform Euclidean), RDM (random distance matrix), REBDM (mixed
+    Euclidean/random) and MOR (sequentially correlated matrices). Pre-generated instances
+    are in rmtsp/instances of the mocobench repository.'
   dynamic_type: null
   evaluation_time: []
   fidelity_levels: null
@@ -1060,30 +1624,30 @@ gen_rho_mtsp:
   instances: null
   long_name: null
   modality:
-  - quadratic
   - multimodal
   name: ρmTSP
   noise_type: null
   objectives:
-  - 1
   - 2
   - 3
   - 4
   - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   references:
-  - authors: []
+  - authors:
+    - Bilel Derbel
+    - Arnaud Liefooghe
+    - Qingfu Zhang
+    - Hernán Aguirre
+    - Kiyoshi Tanaka
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1007/978-3-319-45823-6_40
-    title: On the impact of multi-objective scalability for the ρmTSP
-    type: null
-  source: null
-  tags: null
+    title: Multi-objective Local Search Based on Decomposition
+    type: definition
+  source:
+  - artificial
+  tags:
+  - permutation
   type: generator
   variables:
   - dim:
@@ -1101,20 +1665,25 @@ gen_wmodel:
   evaluation_time: []
   fidelity_levels: null
   implementations:
+  - impl_iohexperimenter
   - impl_wmodel
   instances: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
   name: W-model
   noise_type: null
   objectives:
   - 1
   references:
-  - authors: []
+  - authors:
+    - Thomas Weise
+    - Zijun Wu
     link:
       type: null
       url: https://dl.acm.org/doi/abs/10.1145/3205651.3208240
-    title: W-model
+    title: Difficult features of combinatorial optimization problems and the tunable
+      w-model benchmark problem for simulating them
     type: null
   source:
   - artificial
@@ -1146,6 +1715,17 @@ impl_beacon:
   name: BEACON
   requirements: null
   type: implementation
+impl_biological_sequence_design:
+  description: Biological sequence design
+  evaluation_time:
+  - expensive
+  language: Python
+  links:
+  - type: repository
+    url: https://github.com/samuelstanton/lambo
+  name: Biological sequence design
+  requirements: null
+  type: implementation
 impl_bonobench:
   description: Bi-objective Numerical Optimization Benchmark (BONO-Bench)
   evaluation_time: null
@@ -1174,14 +1754,14 @@ impl_car_structure:
   language: null
   links:
   - type: website
-    url: http://ladse.eng.isas.jaxa.jp/benchmark/
+    url: http://web.archive.org/web/2024/https://ladse.eng.isas.jaxa.jp/benchmark/index.html
   name: Car-structure benchmark
   requirements: null
   type: implementation
 impl_cec2013:
   description: Suganthan's reference implementation
   evaluation_time: null
-  language: null
+  language: C/MATLAB/Java
   links:
   - type: repository
     url: https://github.com/P-N-Suganthan/CEC2013
@@ -1191,7 +1771,7 @@ impl_cec2013:
 impl_cec2022:
   description: Suganthan's reference implementation
   evaluation_time: null
-  language: null
+  language: C/MATLAB/Python
   links:
   - type: repository
     url: https://github.com/P-N-Suganthan/2022-SO-BO
@@ -1201,13 +1781,24 @@ impl_cec2022:
 impl_cfd:
   description: Expensive real-world CFD-based test problems
   evaluation_time:
-  - 30s
   - 15m
+  - 30s
   language: null
   links:
   - type: repository
     url: https://bitbucket.org/arahat/cfd-test-problem-suite
   name: CFD test problem suite
+  requirements: null
+  type: implementation
+impl_cfd_based_non_premixed_burner_design:
+  description: Change the length and width of a combustor optimizing the combustion
+    efficiency but keeping NOx emissions constrained.
+  evaluation_time:
+  - 35-40 minutes
+  language: Python, Authors disclose using optimizer in Python, but the physical model
+    happens in a simulation pipeline in FLUENT
+  links: null
+  name: CFD-Based Non-Premixed Burner Design
   requirements: null
   type: implementation
 impl_coco:
@@ -1234,7 +1825,7 @@ impl_coco_legacy:
 impl_ealain:
   description: Real-world-like extensible benchmark problem generator
   evaluation_time: null
-  language: null
+  language: C++
   links:
   - type: repository
     url: https://github.com/qrenau/Ealain
@@ -1263,7 +1854,7 @@ impl_emo2017:
 impl_etmof:
   description: Evolutionary many-task optimization framework
   evaluation_time: null
-  language: null
+  language: Java
   links:
   - type: repository
     url: https://github.com/songbai-liu/etmo
@@ -1284,7 +1875,8 @@ impl_expobench:
   requirements: null
   type: implementation
 impl_gasoline:
-  description: Proprietary Matlab Simulink + Wave RT co-simulation
+  description: Proprietary co-simulation in Matlab Simulink 2017b and Ricardo WAVE-RT
+    2016.2; commercially sensitive, outputs normalised, problem not publicly available.
   evaluation_time: null
   language: Matlab Simulink / Wave RT
   links:
@@ -1308,27 +1900,58 @@ impl_gbea:
 impl_gnbg:
   description: Generalized Numerical Benchmark Generator
   evaluation_time: null
-  language: null
+  language: MATLAB/Python
   links:
   - type: repository
-    url: https://github.com/Danial-Yazdani/GNBG-Generator
+    url: https://github.com/agandomi/GNBG
+  - type: repository
+    url: https://github.com/IOHprofiler/IOHGNBG
   name: GNBG Generator
   requirements: null
   type: implementation
 impl_gnbg_ii:
   description: Generalized Numerical Benchmark Generator version 2
   evaluation_time: null
-  language: null
+  language: MATLAB/C/Python
   links:
   - type: repository
     url: https://github.com/rohitsalgotra/GNBG-II
   name: GNBG-II
   requirements: null
   type: implementation
+impl_guacamol:
+  description: 'De novo molecular design is a computational technique to generate
+    novel compounds with desirable property profiles from scratch. It complements
+    virtual screening, where large virtual compound libraries are pregenerated, stored,
+    and then subsequently ranked on demand. Virtual screening is particularly useful
+    when the virtual compounds are readily available (commercially, or in in-house
+    screening collections), or easy to synthesize. Data sets sized on the order of
+    10^13 can be routinely screened under current computational constraints. However,
+    this is only a tiny fraction of drug-like chemical space, which has an estimated
+    size anywhere between 10^24 and 10^60 possible structures. This number might be
+    even larger considering new modalities such as PROTACs. Efficient approaches to
+    query larger combinatorial spaces without full enumeration via similarity to given
+    structures have been reported. However, it is not straightforward to perform more
+    complex, multiobjective queries without enumerating substantial parts of the space.
+
+
+    In contrast, in de novo design, only a relatively small number of molecules is
+    explicitly generated, and chemical space is explored via search or optimization
+    procedures. Thus, by focusing on the most relevant areas of chemical space for
+    the current multiobjective query, de novo design algorithms can in principle explore
+    the full chemical space, given any ranking or scoring function.'
+  evaluation_time: null
+  language: Python
+  links:
+  - type: repository
+    url: https://github.com/BenevolentAI/guacamol
+  name: GuacaMol
+  requirements: null
+  type: implementation
 impl_iohclustering:
   description: Clustering-based optimization benchmark built on ML datasets
   evaluation_time: null
-  language: null
+  language: Python
   links:
   - type: repository
     url: https://github.com/IOHprofiler/IOHClustering
@@ -1348,7 +1971,7 @@ impl_iohexperimenter:
 impl_iohgnbg:
   description: IOHprofiler version of GNBG
   evaluation_time: null
-  language: null
+  language: Python
   links:
   - type: repository
     url: https://github.com/IOHprofiler/IOHGNBG
@@ -1366,6 +1989,19 @@ impl_jsec2019:
   name: JSEC 2019 competition
   requirements: null
   type: implementation
+impl_layout_of_wind_farms:
+  description: 'Optimizing a Wind Farm Layout: Input variables are coordinates of
+    the turbines (box-constraints). Constraint that they don''t overlap (hard constraint).
+    Optimize the overall power output from all wind turbines and with different wind
+    states. Use a simulation to evaluate a layout. It is expensive approx. 70 CPU
+    hours.'
+  evaluation_time:
+  - 70 CPU hours
+  language: null
+  links: null
+  name: Layout of Wind Farms
+  requirements: null
+  type: implementation
 impl_ma_bbob:
   description: Example notebook for MA-BBOB in IOHexperimenter
   evaluation_time: null
@@ -1376,11 +2012,23 @@ impl_ma_bbob:
   name: MA-BBOB (IOHexperimenter)
   requirements: null
   type: implementation
+impl_materials_design:
+  description: 'Materials Design Optimization: Select appropriate material and microstructure
+    optimization for optimizing the light absorbing of a quasi-random solar cell.
+    Maximize light absorption by balancing the competing processes of light reflection
+    and scattering.Choose from 5 materials. Another material design problem can be
+    found here: https://github.com/clancyLab/NCM2018'
+  evaluation_time:
+  - expensive simulation
+  language: null
+  links: null
+  name: Materials Design
+  requirements: null
+  type: implementation
 impl_mechbench:
   description: Structural mechanics design optimization benchmark
   evaluation_time:
-  - 1 minute
-  - 7 minutes
+  - 1-30 minutes (depending on problem and number of cores)
   language: Python
   links:
   - type: repository
@@ -1398,6 +2046,16 @@ impl_mf2:
   name: mf2
   requirements: null
   type: implementation
+impl_miprowa_millireactor_geometry_optimization:
+  description: Optimizing the design of the mulireactor to achieve minimal stagnating
+    flow and mixing variance
+  evaluation_time:
+  - 6.5 hours
+  language: null
+  links: null
+  name: Miprowa millireactor geometry optimization
+  requirements: null
+  type: implementation
 impl_mmopp:
   description: ECI lab distribution page for MMOPP
   evaluation_time: null
@@ -1411,7 +2069,7 @@ impl_mmopp:
 impl_mocobench:
   description: Multi-objective combinatorial optimization benchmark
   evaluation_time: null
-  language: C++
+  language: C/C++/Java/R
   links:
   - type: repository
     url: https://gitlab.com/aliefooghe/mocobench/
@@ -1449,6 +2107,59 @@ impl_mpm2:
   name: MPM2 (smoof)
   requirements: null
   type: implementation
+impl_optimal_sensor_placement_concrete_frame:
+  description: Select sensor locations from a set of options. Here, the goal is to
+    optimize structural damage prediction (but can be arbitrary)
+  evaluation_time:
+  - minutes to hours
+  language: null
+  links: null
+  name: Optimal Sensor Placement - concrete frame
+  requirements: null
+  type: implementation
+impl_optimization_of_a_spoiler_ice_airfoil_model:
+  description: 'When operating in cold climate, the performance of the wind turbines
+    can be reduced by icing. In an extreme condition, heavy icing can even lead to
+    a complete stop of the turbine. Icing is also a risky condition for airplane wings
+    since it may induce flow separation at a small angles of attack, which then might
+    lead to stall and consequently loss of lift. Ice accretion is a complex process
+    which depends on both aerodynamics and thermodynamics. The process is affected
+    by many parameters, for instance, ambient temperature, surface properties, relative
+    speed of the airfoil, and the time span over which the icing event takes place.
+    As a result, numerous possibilities for an ice profile exist. Bragg et al. categorized
+    the leading-edge ice on the airfoils into four types: roughness, horn, streamwise,
+    and spanwise-ridge ice. The main characteristic of the horn ice is the presence
+    of the large protuberances which induce a large flow separation downstream of
+    the ice, and hence dramatically affect the aerodynamic performance, including
+    the lift, drag and moment coefficients. On the other hand, streamwise ice is smoothly
+    formed along the streamlines and is less dangerous in the sense of having adverse
+    effects on the aerodynamic performance.'
+  evaluation_time:
+  - The authors disclose it takes 1 hour.
+  language: Besides Python (as the authors use GPy) for optimizing the problem, there
+    is the need of a commercial mesher (ANSYS ICEM)
+  links: null
+  name: Optimization of a spoiler-ice airfoil model
+  requirements: null
+  type: implementation
+impl_optimization_of_milireactor:
+  description: Polymerization processes in the (specialty) chemical industry increasingly
+    rely on continuous flow processing. Continuous polymerization reactors are promising,
+    because their large surface to volume ratio allows for faster heat removal and
+    better temperature control than batch reactors. Furthermore, this ratio can be
+    kept constant during scaleup, reducing the need for pilot stages making it easier
+    to go from lab- to production scale. However, continuous polymerization reactors,
+    especially milli-scale reactors with internal mixing elements, can be highly complex
+    devices, which can be difficult to characterize experimentally, as many of their
+    properties are not readily available via measurements. Additionally, their small
+    size renders them especially prone to fouling
+  evaluation_time:
+  - 6.6 hours
+  language: COMSOL (It's suspected the authors used MATLAB)
+  links: null
+  name: Optimization of milireactor
+  requirements: null
+  type: implementation
 impl_puboi:
   description: A benchmark in which variable importance is tunable, based on the Walsh
     function
@@ -1483,10 +2194,12 @@ impl_pymoo:
 impl_radar_waveform:
   description: Radar waveform design reference implementation
   evaluation_time: null
-  language: null
+  language: Matlab
   links:
   - type: website
     url: http://code.evanhughes.org/
+  - type: repository
+    url: https://github.com/MOEAFramework/RealWorldBenchmarks
   name: Evan Hughes radar waveform code
   requirements: null
   type: implementation
@@ -1499,7 +2212,7 @@ impl_randoptgen:
   links:
   - type: repository
     url: https://github.com/MALEO-research-group/RandOptGen
-  - type: example
+  - type: paper
     url: https://doi.org/10.1145/3712256.3726478
   name: RandOptGen
   requirements: null
@@ -1514,22 +2227,65 @@ impl_reproblems:
   name: reproblems
   requirements: null
   type: implementation
+impl_shape_optimization_of_a_lid_driven_cavity:
+  description: '"Consider an incompressible two-dimensional cavity flow, where all
+    walls are at rest except the upper wall (lid) which moves with the constant velocity
+    U0 in the positive horizontal direction, x. The aim is to optimize the shape of
+    the left and right walls so that the energy dissipation is either minimized or
+    maximized with the constraint of keeping the total volume of the fluid confined
+    in the cavity fixed and also retain the length and position of the upper and lower
+    walls. Therefore, the objective is to find the wall shape which either minimizes
+    or maximizes"'
+  evaluation_time: null
+  language: 'Physical Model: Nek500; CFD Solver: OpenFOAM (Not disclosed the coupling,
+    but could be Python)'
+  links: null
+  name: Shape optimization of a lid-driven cavity
+  requirements: null
+  type: implementation
+impl_simulation_driven_antenna_design:
+  description: 'Simulation-Driven Antenna Design Optimization: One scalar merit function
+    encoding the design specifications (gain, voltage standing wave ratio,..) calculated
+    by using a high-fidelity EM simulator of the antenna under design. The decision
+    variables are designable parameters like geometry parameters and they are box-constrained.'
+  evaluation_time:
+  - expensive
+  language: null
+  links: null
+  name: Simulation-Driven Antenna Design
+  requirements: null
+  type: implementation
 impl_transfer_rf_bbob_rw:
   description: Real-world BBOB-like problem implementations (Porkchop, KinematicsRobotArm)
   evaluation_time: null
-  language: null
+  language: Python
   links:
   - type: repository
     url: https://github.com/ShuaiqunPan/Transfer_Random_forests_BBOB_Real_world
   name: Transfer Random Forests BBOB Real-world
   requirements: null
   type: implementation
+impl_transverse_bending_under_pole_impact:
+  description: A beam, simply supported at both ends, is struck laterally by a rigid
+    pole, mimicking side-pole crash tests. The objective is to minimize intrusion,
+    defined as the maximal dynamic displacement of the impactor before rebound, subject
+    to a volume constraint of at most 50% of the design domain. The design is parameterized
+    by a level-set function with 15 variables, mapped onto an LS-Dyna mesh of 1,600
+    eight-node solid elements with piecewise linear plasticity. Void elements are
+    deleted from the mesh, and the out-of-plane (z) direction is fixed.
+  evaluation_time:
+  - 2 minutes
+  language: Python
+  links: null
+  name: Transverse bending under pole impact
+  requirements: null
+  type: implementation
 impl_tulipa:
   description: Large linear program for optimal investment and operation of energy
     systems
   evaluation_time:
-  - minutes
   - hours
+  - minutes
   language: Julia / JuMP
   links:
   - type: website
@@ -1537,6 +2293,35 @@ impl_tulipa:
   - type: example
     url: https://github.com/TulipaEnergy/Tulipa-OBZ-CaseStudy
   name: TulipaEnergyModel.jl
+  requirements: null
+  type: implementation
+impl_vae_molecule_generation:
+  description: 'The goal of drug and material design is to identify novel molecules
+    that have certain desirable properties. We view this as an optimization problem,
+    in which we are searching for the molecules that maximize our quantitative desiderata.
+
+
+    Making and testing new compounds are costly and time-consuming, and the number
+    of potential candidates is overwhelming. Only about 10^8 substances have ever
+    been synthesized, whereas the range of potential drug-like molecules is estimated
+    to be between 10^23 and 10^60. Virtual screening can be used to speed up this
+    search. Virtual libraries containing thousands to hundreds of millions of candidates
+    can be assayed with first-principles simulations or statistical predictions based
+    on learned proxy models, and only
+
+    the most promising leads are selected and tested experimentally.
+
+
+    Ways to assess the generated molecules are the water−octanol partition coefficient
+    (logP), the synthetic accessibility score (SAS), and Quantitative Estimation of
+    Drug-likeness (QED), which ranges in value between 0 and 1, with higher values
+    indicating that the molecule is more drug-like.'
+  evaluation_time: null
+  language: Python
+  links:
+  - type: repository
+    url: https://github.com/Ryan-Rhys/Constrained-Bayesian-Optimisation-for-Automatic-Chemical-Design
+  name: VAE Molecule Generation
   requirements: null
   type: implementation
 impl_vehicle_dynamics:
@@ -1552,7 +2337,7 @@ impl_vehicle_dynamics:
 impl_wmodel:
   description: Tunable generator for binary optimization
   evaluation_time: null
-  language: null
+  language: Java
   links:
   - type: repository
     url: https://github.com/thomasWeise/BBDOB_W_Model
@@ -1564,27 +2349,36 @@ suite_amvop:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: Artificial mixed-variable benchmark functions built from continuous
+    base functions with some variables discretised as ordinal (integer) or categorical;
+    introduced to tune and evaluate ACO_MV.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
-  long_name: null
+  long_name: Artificial Mixed-Variable Optimization Problems
   modality:
   - multimodal
   name: AMVOP
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Tianjun Liao
+    - Krzysztof Socha
+    - Marco A. Montes de Oca
+    - Thomas Stützle
+    - Marco Dorigo
     link:
       type: null
       url: https://doi.org/10.1109/TEVC.2013.2281531
-    title: AMVOP
+    title: Ant Colony Optimization for Mixed-Variable Optimization Problems
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1604,8 +2398,11 @@ suite_bbob:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints: []
+  description: '24 noiseless, single-objective, scalable continuous test functions
+    (f1-f24) in 5 groups: separable; low/moderate conditioning; high conditioning
+    and unimodal; multimodal with adequate global structure; multimodal with weak
+    global structure. 15 instances per function by default.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1614,19 +2411,39 @@ suite_bbob:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Nikolaus Hansen
+    - Anne Auger
+    - Raymond Ros
+    - Olaf Mersmann
+    - Tea Tušar
+    - Dimo Brockhoff
     link:
       type: null
       url: https://doi.org/10.1080/10556788.2020.1808977
     title: 'COCO: a platform for comparing continuous optimizers in a black-box setting'
     type: null
-  source: null
+  - authors:
+    - Nikolaus Hansen
+    - Steffen Finck
+    - Raymond Ros
+    - Anne Auger
+    link:
+      type: null
+      url: https://inria.hal.science/inria-00362633
+    title: 'Real-Parameter Black-Box Optimization Benchmarking 2009: Noiseless Functions
+      Definitions'
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1638,8 +2455,10 @@ suite_bbob_biobj:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints: []
+  description: 55 bi-objective problems built by pairing 10 selected bbob functions
+    (2 per function group); instances derived from bbob instances (15 per function
+    in the standard setting, unlimited in principle); normalised objective space.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1648,19 +2467,27 @@ suite_bbob_biobj:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-biobj
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Dimo Brockhoff
+    - Tea Tušar
+    - Anne Auger
+    - Nikolaus Hansen
     link:
       type: null
       url: https://doi.org/10.48550/arXiv.1604.00359
-    title: BBOB bi-objective test suite
-    type: null
-  source: null
+    title: Using Well-Understood Single-Objective Functions in Multiobjective Black-Box
+      Optimization Test Suites
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1672,51 +2499,78 @@ suite_bbob_biobj_mixint:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 92 bi-objective mixed-integer functions, built from the bbob-mixint
+    functions in the same way as bbob-biobj-ext is built from bbob, with 15 instances
+    each. Dimensions 5, 10, 20, 40, 80 and 160; the first 80% of the variables are
+    integer and the rest continuous.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - negligible
   fidelity_levels: null
   implementations:
   - impl_coco
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-biobj-mixint
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Tea Tušar
+    - Dimo Brockhoff
+    - Nikolaus Hansen
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/3321707.3321868
-    title: BBOB bi-objective mixed-integer test suite
+    title: Mixed-integer benchmark problems for single- and bi-objective optimization
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
   - dim:
-      max: 160
-      min: 5
+    - 1
+    - 2
+    - 4
+    - 8
+    - 16
+    - 32
     type: continuous
   - dim:
-      max: 160
-      min: 5
+    - 4
+    - 8
+    - 16
+    - 32
+    - 64
+    - 128
     type: integer
 suite_bbob_constrained:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
-    number: null
-    type: unknown
-  description: null
-  dynamic_type: null
+    number:
+      max: 189
+      min: 1
+    type: function
+  description: '54 constrained problems: 9 objective functions (sphere, separable
+    ellipsoid, linear slope, rotated ellipsoid, discus, bent cigar, different powers,
+    Rastrigin, rotated Rastrigin) combined with 6 constraint configurations.'
+  dynamic_type:
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
@@ -1724,32 +2578,50 @@ suite_bbob_constrained:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-constrained
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
+  - authors:
+    - P. Dufossé
+    - N. Hansen
+    - D. Brockhoff
+    - P. R. Sampaio
+    - A. Atamna
+    - A. Auger
+    link: null
+    title: Building scalable test problems for benchmarking constrained optimizers
+    type: definition
   - authors: []
     link:
-      type: null
+      type: website
       url: http://numbbo.github.io/coco-doc/bbob-constrained/
     title: bbob-constrained documentation
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
   - dim:
-      max: 40
-      min: 2
+    - 2
+    - 3
+    - 5
+    - 10
+    - 20
+    - 40
     type: continuous
 suite_bbob_largescale:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints: []
+  description: 24 noiseless single-objective bbob functions extended to large dimensions
+    (20-640) using block-diagonal rotations so that cost is linear in n
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1758,19 +2630,30 @@ suite_bbob_largescale:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-largescale
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Ouassim Elhara
+    - Konstantinos Varelas
+    - Duc Nguyen
+    - Tea Tušar
+    - Dimo Brockhoff
+    - Nikolaus Hansen
+    - Anne Auger
     link:
       type: null
       url: https://doi.org/10.48550/arXiv.1903.06396
-    title: BBOB large-scale test suite
+    title: 'COCO: The Large Scale Black-Box Optimization Benchmarking (bbob-largescale)
+      Test Suite'
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1782,9 +2665,13 @@ suite_bbob_mixint:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
-  dynamic_type: null
+  constraints: []
+  description: 'Mixed-integer variant of the COCO bbob suite: the 24 bbob functions
+    with 4/5 of the variables discretised (arities 2, 4, 8, 16) and 1/5 continuous,
+    for n in {5, 10, 20, 40, 80, 160}, with 15 instances each. A bi-objective companion
+    suite, bbob-biobj-mixint (92 functions), also exists and may warrant its own entry.'
+  dynamic_type:
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
@@ -1792,36 +2679,53 @@ suite_bbob_mixint:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-mixint
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Tea Tušar
+    - Dimo Brockhoff
+    - Nikolaus Hansen
     link:
       type: null
       url: https://doi.org/10.1145/3321707.3321868
-    title: BBOB mixed-integer test suite
+    title: Mixed-integer benchmark problems for single- and bi-objective optimization
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
   - dim:
-      max: 160
-      min: 5
+    - 1
+    - 2
+    - 4
+    - 8
+    - 16
+    - 32
     type: continuous
   - dim:
-      max: 160
-      min: 5
+    - 4
+    - 8
+    - 16
+    - 32
+    - 64
+    - 128
     type: integer
 suite_bbob_noisy:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints: []
+  description: '30 noisy single-objective continuous functions (f101-f130): 6 with
+    moderate and 24 with severe noise; Gaussian, uniform and Cauchy noise models applied
+    to 10 base functions. Not supported in the current COCO code base; experiments
+    use the legacy code.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1830,20 +2734,29 @@ suite_bbob_noisy:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: BBOB-noisy
   noise_type:
-  - noisy
+  - cauchy
+  - gaussian
+  - uniform
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Nikolaus Hansen
+    - Steffen Finck
+    - Raymond Ros
+    - Anne Auger
     link:
       type: null
-      url: https://hal.inria.fr/inria-00369466
-    title: 'Real-parameter black-box optimization benchmarking: noisy functions definitions'
-    type: null
-  source: null
+      url: https://inria.hal.science/inria-00369466
+    title: 'Real-Parameter Black-Box Optimization Benchmarking 2009: Noisy Functions
+      Definitions'
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1851,12 +2764,55 @@ suite_bbob_noisy:
       max: null
       min: 1
     type: continuous
+suite_biological_sequence_design:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: unknown
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: null
+    number: null
+    type: unknown
+  description: Biological sequence design
+  dynamic_type:
+  - none
+  evaluation_time:
+  - expensive
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_biological_sequence_design
+  long_name: null
+  modality:
+  - multimodal
+  name: Biological sequence design
+  noise_type:
+  - observational
+  objectives: null
+  problems: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://arxiv.org/pdf/2203.12742
+    title: Biological sequence design
+    type: null
+  source:
+  - real-world
+  tags:
+  - form-submission
+  type: suite
+  variables:
+  - dim: null
+    type: categorical
 suite_bp:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints: []
+  description: Scalable many-objective test problems with hexagon (and triangular)
+    Pareto fronts and various objective-space feasible region shapes.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1865,7 +2821,7 @@ suite_bp:
   modality: null
   name: BP
   noise_type:
-  - unknown
+  - none
   objectives:
   - 2
   - 3
@@ -1878,13 +2834,19 @@ suite_bp:
   - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Takashi Matsumoto
+    - Naoki Masuyama
+    - Yusuke Nojima
+    - Hisao Ishibuchi
     link:
       type: null
       url: https://doi.org/10.1109/CEC.2019.8790277
-    title: BP benchmark
-    type: null
-  source: null
+    title: A Multiobjective Test Suite with Hexagon Pareto Fronts and Various Feasible
+      Regions
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -1899,14 +2861,13 @@ suite_brachytherapy:
   constraints:
   - equality: null
     hard: 'yes'
-    number:
-      max: null
-      min: 1
-    type: unknown
+    number: null
+    type: box
   description: Treatment planning for internal radiation therapy. Multi-objective
     with aggregated objectives; no public source code.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - small on GPU (full optimisation ~3 minutes)
   fidelity_levels:
   - 1
   - 2
@@ -1921,11 +2882,22 @@ suite_brachytherapy:
   - 3
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Leah R.M. Dickhoff
+    - Renzo J. Scholman
+    - Danique L.J. Barten
+    - Ellen M. Kerkhof
+    - Jelmen J. Roorda
+    - Laura A. Velema
+    - Lukas J.A. Stalpers
+    - Bradley R. Pieters
+    - Peter A.N. Bosman
+    - Tanja Alderliesten
     link:
-      type: null
-      url: https://www.sciencedirect.com/science/article/pii/S1538472123016781
-    title: Brachytherapy treatment planning
+      type: doi
+      url: https://doi.org/10.1016/j.brachy.2023.10.005
+    title: Keeping your best options open with AI-based treatment planning in prostate
+      and cervix brachytherapy
     type: null
   source:
   - real-world
@@ -1934,7 +2906,7 @@ suite_brachytherapy:
   variables:
   - dim:
       max: 500
-      min: 100
+      min: 60
     type: continuous
 suite_car_structure:
   allows_partial_evaluation: null
@@ -1944,8 +2916,11 @@ suite_car_structure:
   - equality: null
     hard: 'yes'
     number: 54
-    type: unknown
-  description: 54 constraints
+    type: function
+  description: 'Simultaneous structure design of three Mazda car models: minimise
+    total weight and maximise the number of common thickness parts. 222 discrete thickness
+    variables (may also be treated as continuous); 54 constraints (collision safety
+    etc.) modelled by response surfaces.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -1956,19 +2931,25 @@ suite_car_structure:
   name: Car structure
   noise_type: null
   objectives:
+  - 1
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Takehisa Kohira
+    - Hiromasa Kemmotsu
+    - Akira Oyama
+    - Tomoaki Tatsukawa
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/3205651.3205702
-    title: Car structure design benchmark
-    type: null
+    title: Proposal of benchmark problem based on real-world car structure design
+      optimization
+    type: definition
   source:
   - real-world
   tags: null
-  type: suite
+  type: problem
   variables:
   - dim:
       max: 222
@@ -1985,15 +2966,17 @@ suite_cdmp:
     type: unknown
   description: null
   dynamic_type:
-  - unknown
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: CDMP
   noise_type:
-  - unknown
+  - none
   objectives:
   - 2
   - 3
@@ -2006,45 +2989,16 @@ suite_cdmp:
   - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Yusuke Nojima
+    - Takafumi Fukase
+    - Yiping Liu
+    - Naoki Masuyama
+    - Hisao Ishibuchi
     link:
       type: null
       url: https://doi.org/10.1145/3321707.3321878
-    title: CDMP benchmark
-    type: null
-  source: null
-  tags: null
-  type: suite
-  variables:
-  - dim:
-      max: null
-      min: 1
-    type: continuous
-suite_cec2013:
-  allows_partial_evaluation: null
-  can_evaluate_objectives_independently: null
-  code_examples: null
-  constraints: null
-  description: suite used for cec2013 competition. Also in IOH.
-  dynamic_type: null
-  evaluation_time: null
-  fidelity_levels: null
-  implementations:
-  - impl_cec2013
-  - impl_iohexperimenter
-  long_name: null
-  modality: null
-  name: CEC2013
-  noise_type: null
-  objectives:
-  - 1
-  problems: null
-  references:
-  - authors: []
-    link:
-      type: null
-      url: https://peerj.com/articles/cs-2671/CEC2013.pdf
-    title: CEC2013 definitions
+    title: Constrained multiobjective distance minimization problems
     type: null
   source:
   - artificial
@@ -2053,7 +3007,54 @@ suite_cec2013:
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
+    type: continuous
+suite_cec2013:
+  allows_partial_evaluation: null
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Suite of the CEC 2013 special session on real-parameter single-objective
+    optimization: 28 functions (f1-f5 unimodal, f6-f20 basic multimodal, f21-f28 composition).'
+  dynamic_type: null
+  evaluation_time: null
+  fidelity_levels: null
+  implementations:
+  - impl_cec2013
+  long_name: null
+  modality:
+  - multimodal
+  - unimodal
+  name: CEC2013
+  noise_type: null
+  objectives:
+  - 1
+  problems: null
+  references:
+  - authors:
+    - J. J. Liang
+    - B. Y. Qu
+    - P. N. Suganthan
+    - A. G. Hernández-Díaz
+    link:
+      type: null
+      url: https://personal.ntu.edu.sg/EPNSugan/index_files/CEC2013/CEC2013.htm
+    title: Problem Definitions and Evaluation Criteria for the CEC 2013 Special Session
+      on Real-Parameter Optimization
+    type: null
+  source:
+  - artificial
+  tags: null
+  type: suite
+  variables:
+  - dim:
+    - 10
+    - 30
+    - 50
     type: continuous
 suite_cec2015_dmoo:
   allows_partial_evaluation: null
@@ -2061,12 +3062,16 @@ suite_cec2015_dmoo:
   code_examples: null
   constraints:
   - equality: null
-    hard: unknown
+    hard: 'yes'
     number: null
-    type: unknown
-  description: null
+    type: box
+  description: '12 dynamic multi-objective functions: FDA4, FDA5, FDA5iso, FDA5dec,
+    DIMP2, dMOP2, dMOP2iso, dMOP2dec, dMOP3, HE2, HE7, HE9. Covers DMOP types I-III
+    (POS and/or POF change), with isolated, deceptive, convex, non-convex and discontinuous
+    POFs. The competition used 8 environments (combinations of change frequency and
+    severity).'
   dynamic_type:
-  - dynamic
+  - time-varying
   evaluation_time: null
   fidelity_levels: null
   implementations: null
@@ -2079,22 +3084,28 @@ suite_cec2015_dmoo:
   - 3
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Mardé Helbig
+    - Andries P. Engelbrecht
     link: null
     title: Benchmark Functions for CEC 2015 Special Session and Competition on Dynamic
       Multi-objective Optimization
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
-  - dim: 0
+  - dim:
+    - 10
+    - 12
+    - 30
     type: continuous
 suite_cec2018_dt:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: '14 problems. Time-dependent: Pareto front/Pareto set geometry; irregular
     Pareto front shapes; variable-linkage; number of disconnected Pareto front segments;
     etc.'
@@ -2113,47 +3124,18 @@ suite_cec2018_dt:
   - 3
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Shouyong Jiang
+    - Shengxiang Yang
+    - Xin Yao
+    - Kay Chen Tan
+    - Marcus Kaiser
+    - Natalio Krasnogor
     link:
       type: null
-      url: https://www.academia.edu/download/94499025/TR-CEC2018-DMOP-Competition.pdf
-    title: CEC2018 DMOP Competition TR
-    type: null
-  source:
-  - artificial
-  tags: null
-  type: suite
-  variables:
-  - dim:
-      max: null
-      min: 1
-    type: unknown
-suite_cec2022:
-  allows_partial_evaluation: null
-  can_evaluate_objectives_independently: null
-  code_examples: null
-  constraints: null
-  description: suite used for cec2022 competition. Also in IOH.
-  dynamic_type: null
-  evaluation_time: null
-  fidelity_levels: null
-  implementations:
-  - impl_cec2022
-  - impl_iohexperimenter
-  long_name: null
-  modality: null
-  name: CEC2022
-  noise_type: null
-  objectives:
-  - 1
-  problems: null
-  references:
-  - authors: []
-    link:
-      type: null
-      url: https://github.com/P-N-Suganthan/2022-SO-BO/blob/main/CEC2022%20TR.pdf
-    title: CEC2022 TR
-    type: null
+      url: http://homepages.cs.ncl.ac.uk/shouyong.jiang/cec2018/CEC2018_Tech_Rep_DMOP.pdf
+    title: Benchmark Problems for CEC2018 Competition on Dynamic Multiobjective Optimisation
+    type: definition
   source:
   - artificial
   tags: null
@@ -2163,6 +3145,56 @@ suite_cec2022:
       max: null
       min: 1
     type: continuous
+suite_cec2022:
+  allows_partial_evaluation: null
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Suite used for the CEC 2022 competition on single-objective bound-constrained
+    numerical optimization. Also in IOH. 12 functions: 1 unimodal, 4 basic, 3 hybrid
+    and 4 composition functions; D = 10 and 20.'
+  dynamic_type: null
+  evaluation_time:
+  - negligible
+  fidelity_levels: null
+  implementations:
+  - impl_cec2022
+  - impl_iohexperimenter
+  long_name: null
+  modality:
+  - multimodal
+  - unimodal
+  name: CEC2022
+  noise_type: null
+  objectives:
+  - 1
+  problems: null
+  references:
+  - authors:
+    - Abhishek Kumar
+    - Kenneth V. Price
+    - Ali Wagdy Mohamed
+    - Anas A. Hadi
+    - P. N. Suganthan
+    link:
+      type: null
+      url: https://github.com/P-N-Suganthan/2022-SO-BO/blob/main/CEC2022%20TR.pdf
+    title: Problem Definitions and Evaluation Criteria for the CEC 2022 Special Session
+      and Competition on Single Objective Bound Constrained Numerical Optimization
+    type: null
+  source:
+  - artificial
+  tags: null
+  type: suite
+  variables:
+  - dim:
+    - 10
+    - 20
+    type: continuous
 suite_cfd:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
@@ -2171,10 +3203,18 @@ suite_cfd:
   - equality: null
     hard: 'yes'
     number: null
-    type: unknown
-  description: expensive evaluations 30s-15m
+    type: box
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: function
+  description: 'Expensive CFD-based shape optimisation problems: PitzDaily (1 objective,
+    minimise pressure loss), KaplanDuct (1 objective) and HeatExchanger (2 objectives).
+    Evaluations take 30 s to 15 min.'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - 15 minutes
+  - 30 seconds
   fidelity_levels: null
   implementations:
   - impl_cfd
@@ -2187,12 +3227,18 @@ suite_cfd:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Steven J. Daniels
+    - Alma A. M. Rahat
+    - Richard M. Everson
+    - Gavin R. Tabor
+    - Jonathan E. Fieldsend
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1007/978-3-319-99259-4_24
-    title: CFD test problem suite
-    type: null
+    title: A Suite of Computationally Expensive Shape Optimisation Problems Using
+      Computational Fluid Dynamics
+    type: definition
   source:
   - real-world
   tags: null
@@ -2201,7 +3247,7 @@ suite_cfd:
   - dim:
       max: null
       min: 1
-    type: unknown
+    type: continuous
 suite_cre:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
@@ -2209,9 +3255,17 @@ suite_cre:
   constraints:
   - equality: null
     hard: 'yes'
-    number: null
-    type: unknown
-  description: null
+    number:
+    - 1
+    - 3
+    - 4
+    - 7
+    - 9
+    - 10
+    - 11
+    type: function
+  description: 8 constrained real-world engineering design problems; constrained versions
+    of RE problems
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2224,7 +3278,6 @@ suite_cre:
   objectives:
   - 2
   - 3
-  - 4
   - 5
   problems: null
   references:
@@ -2234,7 +3287,7 @@ suite_cre:
     link:
       type: null
       url: https://doi.org/10.1016/j.asoc.2020.106078
-    title: Easy-to-evaluate real-world multi-objective optimization problems
+    title: An easy-to-use real-world multi-objective optimization problem suite
     type: null
   source:
   - real-world-like
@@ -2254,10 +3307,18 @@ suite_cuter:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
-    hard: 'yes'
+  - equality: some
+    hard: some
     number: null
-    type: unknown
+    type: function
+  - equality: null
+    hard: some
+    number: null
+    type: box
+  - equality: null
+    hard: some
+    number: null
+    type: linear
   description: A constrained and unconstrained testing environment.
   dynamic_type: null
   evaluation_time: null
@@ -2271,14 +3332,19 @@ suite_cuter:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Nicholas I. M. Gould
+    - Dominique Orban
+    - Philippe L. Toint
     link:
       type: null
-      url: https://dl.acm.org/doi/10.1145/962437.962439
-    title: CUTEr
+      url: https://doi.org/10.1145/962437.962439
+    title: 'CUTEr and SifDec: A Constrained and Unconstrained Testing Environment,
+      revisited'
     type: null
   source:
   - artificial
+  - real-world-like
   tags: null
   type: suite
   variables:
@@ -2294,30 +3360,26 @@ suite_cuter:
       max: null
       min: 1
     type: integer
-  - dim:
-      max: null
-      min: 1
-    type: binary
 suite_cutest:
-  allows_partial_evaluation: 'no'
+  allows_partial_evaluation: some
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
+  - equality: some
+    hard: 'yes'
+    number: null
+    type: function
+  - equality: some
+    hard: 'yes'
+    number: null
+    type: linear
   - equality: null
     hard: 'yes'
     number: null
     type: box
-  - equality: null
-    hard: some
-    number:
-      max: null
-      min: 1
-    type: unknown
-  - equality: null
-    hard: yes
-    number: null
-    type: box
-  description: CUTEst for optimization software
+  description: About 1,150 SIF test problems (many of variable dimension) for linear
+    and nonlinear, constrained and unconstrained optimization, plus access to the
+    Netlib LP and Maros-Meszaros QP sets.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2326,52 +3388,54 @@ suite_cutest:
   long_name: Constrained and Unconstrained Testing Environment with safe threads
   modality:
   - multimodal
+  - unimodal
   name: CUTEst
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Nicholas I. M. Gould
+    - Dominique Orban
+    - Philippe L. Toint
     link:
       type: null
-      url: https://link.springer.com/article/10.1007/s10589-014-9687-3
-    title: CUTEst
+      url: https://doi.org/10.1007/s10589-014-9687-3
+    title: 'CUTEst: a Constrained and Unconstrained Testing Environment with safe
+      threads for mathematical optimization'
     type: null
   source:
   - artificial
+  - real-world-like
   tags: null
   type: suite
   variables:
   - dim:
       max: null
       min: 1
-    type: binary
-  - dim:
-      max: null
-      min: 1
     type: continuous
-  - dim:
-      max: null
-      min: 1
-    type: integer
-  - dim:
-      max: null
-      min: 1
-    type: binary
 suite_dtlz:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: 'no'
+    hard: 'yes'
+    number: null
+    type: function
+  description: Scalable-objective continuous test problems (DTLZ1-9) with linear,
+    spherical, degenerate and disconnected Pareto fronts.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations:
   - impl_pymoo
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: DTLZ
   noise_type: null
   objectives:
@@ -2395,40 +3459,50 @@ suite_dtlz:
       type: null
       url: https://doi.org/10.1109/CEC.2002.1007032
     title: Scalable multi-objective optimization test problems
-    type: null
-  source: null
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 suite_dynamicbinval:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Four versions of the dynamic binary value problem
+  constraints: []
+  description: 'Four versions of the dynamic binary value problem: Uniform, PowersOfTwo
+    and Pareto (weight distributions) and Rank. The weights are re-permuted every
+    generation by default (configurable frequency).'
   dynamic_type:
   - dynamic
-  evaluation_time: null
+  evaluation_time:
+  - negligible
   fidelity_levels: null
   implementations:
   - impl_iohexperimenter
   long_name: null
-  modality: null
+  modality:
+  - unimodal
   name: DynamicBinVal
   noise_type: null
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Diederick Vermetten
+    - Johannes Lengler
+    - Dimitri Rusin
+    - Thomas Bäck
+    - Carola Doerr
     link:
       type: null
       url: https://arxiv.org/pdf/2404.15837
-    title: DynamicBinVal
+    title: Empirical Analysis of the Dynamic Binary Value Problem with IOHprofiler
     type: null
   source:
   - artificial
@@ -2443,8 +3517,15 @@ suite_emo2017:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: '10 bi-objective real-world problems: welded beam, kernel ridge regression
+    tuning, disk brake, facility placement, hydro-dynamics, heat exchanger, neural-network
+    controller (double pole balancing), optical filter, AUC maximisation, vibrating
+    platform.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2458,12 +3539,14 @@ suite_emo2017:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Ilya Loshchilov
+    - Tobias Glasmachers
     link:
-      type: null
+      type: website
       url: https://www.ini.rub.de/PEOPLE/glasmtbl/projects/bbcomp/
     title: BBComp EMO 2017
-    type: null
+    type: definition
   source:
   - real-world
   tags: null
@@ -2478,9 +3561,12 @@ suite_etmof:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: 'CEC2021 evolutionary transfer multiobjective optimisation suite: 40
+    multi-task problems (2-50 tasks each) in five groups: multiobjective, many-objective,
+    large-scale, many-task and dynamic'
   dynamic_type:
   - dynamic
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
@@ -2492,62 +3578,24 @@ suite_etmof:
   objectives:
   - 2
   - 3
-  - 4
   - 5
-  - 6
-  - 7
   - 8
-  - 9
   - 10
-  - 11
-  - 12
-  - 13
-  - 14
-  - 15
-  - 16
-  - 17
-  - 18
-  - 19
-  - 20
-  - 21
-  - 22
-  - 23
-  - 24
-  - 25
-  - 26
-  - 27
-  - 28
-  - 29
-  - 30
-  - 31
-  - 32
-  - 33
-  - 34
-  - 35
-  - 36
-  - 37
-  - 38
-  - 39
-  - 40
-  - 41
-  - 42
-  - 43
-  - 44
-  - 45
-  - 46
-  - 47
-  - 48
-  - 49
-  - 50
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Songbai Liu
+    - Qiuzhen Lin
+    - Kay Chen Tan
+    - Qing Li
     link:
       type: null
       url: https://doi.org/10.48550/arXiv.2110.08033
-    title: Evolutionary many-task optimization framework
+    title: Benchmark Problems for CEC2021 Competition on Evolutionary Transfer Multiobjectve
+      Optimization
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -2561,19 +3609,15 @@ suite_expobench:
   code_examples: null
   constraints:
   - equality: null
+    hard: some
+    number: null
+    type: function
+  - equality: null
     hard: 'yes'
     number: null
     type: box
-  - equality: null
-    hard: some
-    number: null
-    type: unknown
-  - equality: null
-    hard: yes
-    number: null
-    type: box
-  description: Wind farm layout optimization, gas filter design, pipe shape 
-    optimization, hyperparameter tuning, and hospital simulation
+  description: Wind farm layout optimization, gas filter design, pipe shape optimization,
+    hyperparameter tuning, and hospital simulation
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2583,42 +3627,51 @@ suite_expobench:
   modality: null
   name: EXPObench
   noise_type:
-  - observational
-  - real-life
+  - noisy
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Laurens Bliek
+    - Arthur Guijt
+    - Rickard Karlsson
+    - Sicco Verwer
+    - Mathijs de Weerdt
     link:
       type: null
       url: https://doi.org/10.1016/j.asoc.2023.110744
-    title: EXPObench
+    title: Benchmarking surrogate-based optimisation algorithms on expensive black-box
+      functions
     type: null
   source:
   - real-world
   tags: null
   type: suite
   variables:
+  - dim: 7
+    type: integer
   - dim:
-      max: 135
-      min: 10
-    type: categorical
-  - dim:
-      max: 135
-      min: 10
+    - 10
+    - 11
+    - 29
     type: continuous
   - dim:
-      max: 135
-      min: 10
-    type: integer
+    - 49
+    - 117
+    type: categorical
 suite_gbea:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: expensive evaluations 5s-35s, RW-GAN-Mario and TopTrumps are part of
-    GBEA
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Game-based benchmark with 4 COCO suites: rw-top-trumps (5 functions,
+    15 instances), rw-top-trumps-biobj (3 functions), rw-mario-gan (28 functions,
+    7 instances) and rw-mario-gan-biobj (10 functions). Expensive evaluations (5s-35s).'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2635,11 +3688,15 @@ suite_gbea:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Vanessa Volz
+    - Boris Naujoks
+    - Pascal Kerschke
+    - Tea Tušar
     link:
       type: null
       url: https://doi.org/10.1145/3321707.3321805
-    title: Game benchmark for evolutionary algorithms
+    title: Single- and multi-objective game-benchmark for evolutionary algorithms
     type: null
   source:
   - real-world
@@ -2647,14 +3704,22 @@ suite_gbea:
   type: suite
   variables:
   - dim:
-      max: null
-      min: 1
+    - 10
+    - 20
+    - 30
+    - 40
     type: continuous
+  - dim:
+    - 88
+    - 128
+    - 168
+    - 208
+    type: integer
 suite_gnbg:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: Generalized Numerical Benchmark Generator
   dynamic_type: null
   evaluation_time: null
@@ -2662,19 +3727,27 @@ suite_gnbg:
   implementations:
   - impl_gnbg
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: GNBG
   noise_type: null
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Danial Yazdani
+    - Mohammad Nabi Omidvar
+    - Delaram Yazdani
+    - Kalyanmoy Deb
+    - Amir H. Gandomi
     link:
       type: null
-      url: https://arxiv.org/abs/2312.07083
-    title: GNBG
-    type: null
+      url: https://arxiv.org/abs/2312.07083v1
+    title: 'GNBG: A Generalized and Configurable Benchmark Generator for Continuous
+      Numerical Optimization'
+    type: definition
   source:
   - artificial
   tags: null
@@ -2688,46 +3761,115 @@ suite_gnbg_ii:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Generalized Numerical Benchmark Generator (version 2). Also available
-    in IOH.
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Generalized Numerical Benchmark Generator (version 2). Also available
+    in IOH. 24 instances in 30 dimensions: f1-f6 unimodal, f7-f15 single-component
+    multimodal, f16-f24 multi-component multimodal.'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - negligible
   fidelity_levels: null
   implementations:
-  - impl_iohgnbg
   - impl_gnbg_ii
+  - impl_iohgnbg
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: GNBG-II
   noise_type: null
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Rohit Salgotra
+    - Amir H. Gandomi
+    - Kalyanmoy Deb
     link:
-      type: null
-      url: https://dl.acm.org/doi/pdf/10.1145/3712255.3734271
-    title: GNBG-II
+      type: doi
+      url: https://doi.org/10.1145/3712255.3734271
+    title: Numerical Global Optimization Competition on GNBG-II generated Test Suite
     type: null
   source:
   - artificial
   tags: null
   type: suite
   variables:
-  - dim:
-      max: null
-      min: 1
+  - dim: 30
     type: continuous
+suite_guacamol:
+  allows_partial_evaluation: unknown
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: unknown
+  description: 'De novo molecular design is a computational technique to generate
+    novel compounds with desirable property profiles from scratch. It complements
+    virtual screening, where large virtual compound libraries are pregenerated, stored,
+    and then subsequently ranked on demand. Virtual screening is particularly useful
+    when the virtual compounds are readily available (commercially, or in in-house
+    screening collections), or easy to synthesize. Data sets sized on the order of
+    10^13 can be routinely screened under current computational constraints. However,
+    this is only a tiny fraction of drug-like chemical space, which has an estimated
+    size anywhere between 10^24 and 10^60 possible structures. This number might be
+    even larger considering new modalities such as PROTACs. Efficient approaches to
+    query larger combinatorial spaces without full enumeration via similarity to given
+    structures have been reported. However, it is not straightforward to perform more
+    complex, multiobjective queries without enumerating substantial parts of the space.
+
+
+    In contrast, in de novo design, only a relatively small number of molecules is
+    explicitly generated, and chemical space is explored via search or optimization
+    procedures. Thus, by focusing on the most relevant areas of chemical space for
+    the current multiobjective query, de novo design algorithms can in principle explore
+    the full chemical space, given any ranking or scoring function.'
+  dynamic_type:
+  - none
+  evaluation_time: null
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_guacamol
+  long_name: 'GuacaMol: Benchmarking Models for de Novo Molecular Design'
+  modality: null
+  name: GuacaMol
+  noise_type:
+  - none
+  objectives: null
+  problems: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://doi.org/10.1021/acs.jcim.8b00839
+    title: GuacaMol
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: suite
+  variables:
+  - dim: null
+    type: unknown
 suite_iohclustering:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: 'Set of benchmark problems from clustering: optimization task is selecting
-    cluster centers for a given set of data.'
-  dynamic_type: null
+    cluster centers for a given set of data. Objective: mean squared distance of points
+    to the nearest centre (MSE).'
+  dynamic_type:
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
@@ -2736,32 +3878,41 @@ suite_iohclustering:
   modality:
   - multimodal
   name: IOHClustering
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Diederick Vermetten
+    - Catalin-Viorel Dinu
+    - Marcus Gallagher
     link:
-      type: null
+      type: arxiv
       url: https://arxiv.org/pdf/2505.09233
-    title: IOHClustering
-    type: null
+    title: A Standardized Benchmark Set of Clustering Problem Instances for Comparing
+      Black-Box Optimizers
+    type: definition
   source:
   - artificial-from-real-data
   tags: null
   type: suite
   variables:
   - dim:
-      max: null
-      min: 1
+    - 4
+    - 6
+    - 10
+    - 20
     type: continuous
 suite_kinematics_robotarm:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: SARCOS 7-DOF robot arm inverse-dynamics data (sarcos_inv.mat); predict/optimise
+    joint torques (Torque1-7) from 21 inputs (7 joint positions, velocities, accelerations);
+    used for surrogate transfer learning
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2776,12 +3927,29 @@ suite_kinematics_robotarm:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Sethu Vijayakumar
+    - Aaron D'Souza
+    - Tomohiro Shibata
+    - Jörg Conradt
+    - Stefan Schaal
     link:
       type: null
       url: https://doi.org/10.1023/A:1013258808932
-    title: Kinematics of a robot arm
+    title: Statistical Learning for Humanoid Robots
     type: null
+  - authors:
+    - Shuaiqun Pan
+    - Diederick Vermetten
+    - Manuel López-Ibáñez
+    - Thomas Bäck
+    - Hao Wang
+    link:
+      type: null
+      url: https://arxiv.org/abs/2501.14012
+    title: Transfer Learning of Surrogate Models via Domain Affine Transformation
+      Across Synthetic and Real-World Benchmarks
+    type: definition
   source:
   - real-world
   tags: null
@@ -2793,34 +3961,40 @@ suite_l1_zdt:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of ZDT with linkages between variables within groups
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: L1-ZDT
   noise_type: null
   objectives:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Ankur Sinha
+    - Saku Kukkonen
     link:
       type: null
       url: https://doi.org/10.1145/1143997.1144179
-    title: Linkage ZDT/DTLZ variants
+    title: Multi-objective test problems, linkages, and evolutionary methodologies
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
-  - dim:
-      max: null
-      min: 1
-    type: binary
   - dim:
       max: null
       min: 1
@@ -2829,35 +4003,38 @@ suite_l2_dtlz:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of DTLZ2/DTLZ3 with linkages between all variables
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: L2-DTLZ
   noise_type: null
   objectives:
   - 2
   - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Ankur Sinha
+    - Saku Kukkonen
     link:
       type: null
       url: https://doi.org/10.1145/1143997.1144179
-    title: Linkage ZDT/DTLZ variants
+    title: Multi-objective test problems, linkages, and evolutionary methodologies
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -2869,7 +4046,7 @@ suite_l2_zdt:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints: []
   description: Variant of ZDT with linkages between all variables
   dynamic_type: null
   evaluation_time: null
@@ -2883,20 +4060,20 @@ suite_l2_zdt:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Ankur Sinha
+    - Saku Kukkonen
     link:
       type: null
       url: https://doi.org/10.1145/1143997.1144179
-    title: Linkage ZDT/DTLZ variants
-    type: null
-  source: null
+    title: Multi-objective test problems, linkages, and evolutionary methodologies
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
-  - dim:
-      max: null
-      min: 1
-    type: binary
   - dim:
       max: null
       min: 1
@@ -2905,7 +4082,11 @@ suite_l3_dtlz:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of L2-DTLZ with anti-linkage mapping
   dynamic_type: null
   evaluation_time: null
@@ -2918,22 +4099,19 @@ suite_l3_dtlz:
   objectives:
   - 2
   - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Ankur Sinha
+    - Saku Kukkonen
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/1143997.1144179
-    title: Linkage ZDT/DTLZ variants
+    title: Multi-objective test problems, linkages, and evolutionary methodologies
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -2945,34 +4123,40 @@ suite_l3_zdt:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: Variant of L2-ZDT with anti-linkage mapping
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: L3-ZDT
   noise_type: null
   objectives:
   - 2
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Kalyanmoy Deb
+    - Ankur Sinha
+    - Saku Kukkonen
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1145/1143997.1144179
-    title: Linkage ZDT/DTLZ variants
-    type: null
-  source: null
+    title: Multi-objective test problems, linkages, and evolutionary methodologies
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
-  - dim:
-      max: null
-      min: 1
-    type: binary
   - dim:
       max: null
       min: 1
@@ -2982,7 +4166,8 @@ suite_maop:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints: null
-  description: null
+  description: 10 scalable many/multi-objective problems with complicated Pareto sets,
+    bias, disconnection and degeneracy
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -2991,7 +4176,7 @@ suite_maop:
   modality: null
   name: MaOP
   noise_type:
-  - unknown
+  - none
   objectives:
   - 2
   - 3
@@ -3004,13 +4189,20 @@ suite_maop:
   - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Hui Li
+    - Kalyanmoy Deb
+    - Qingfu Zhang
+    - P.N. Suganthan
+    - Lei Chen
     link:
       type: null
       url: https://doi.org/10.1016/j.swevo.2019.02.003
-    title: MaOP benchmark
+    title: Comparison between MOEA/D and NSGA-III on a set of novel many and multi-objective
+      benchmark problems with challenging difficulties
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3023,12 +4215,16 @@ suite_mechbench:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
+  - equality: 'no'
+    hard: some
+    number:
+      max: 1
+      min: 0
+    type: function
   - equality: null
     hard: 'yes'
-    number:
-    - 1
-    - 2
-    type: unknown
+    number: null
+    type: box
   description: Set of problems inspired by Structural Mechanics Design Optimization.
     Embeds physical simulations (plasticity only, no fracture/damage). Unstructured/non-isotropic
     multimodality.
@@ -3041,16 +4237,24 @@ suite_mechbench:
   modality:
   - multimodal
   name: MECHBench
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Iván Olarte Rodríguez
+    - Maria Laura Santoni
+    - Fabian Duddeck
+    - Carola Doerr
+    - Thomas Bäck
+    - Elena Raponi
     link:
       type: null
       url: https://arxiv.org/abs/2511.10821
-    title: MECHBench
+    title: 'MECHBench: A Set of Black-Box Optimization Benchmarks originated from
+      Structural Mechanics'
     type: null
   source:
   - real-world
@@ -3058,37 +4262,51 @@ suite_mechbench:
   type: suite
   variables:
   - dim:
-      max: null
+      max: 40
       min: 1
     type: continuous
 suite_mf2:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 'Python collection of analytical multi-fidelity benchmark functions:
+    11 bi-fidelity functions (Forrester 1D; Bohachevsky, Booth, Branin, Currin, Himmelblau,
+    Six-hump Camelback 2D; Park91 A/B 4D; Hartmann6 6D; Borehole 8D) plus correlation-adjustable
+    versions of Branin, Paciorek, Hartmann3 and Trid (10D) from Toal (2015).'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - negligible
   fidelity_levels:
   - 1
   - 2
   implementations:
   - impl_mf2
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: MF2
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Sander van Rijn
+    - Sebastian Schmitt
     link:
       type: null
       url: https://doi.org/10.21105/joss.02049
-    title: 'mf2: a collection of multi-fidelity benchmark functions in Python'
+    title: 'MF2: A Collection of Multi-Fidelity Benchmark Functions in Python'
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3100,8 +4318,13 @@ suite_minus_dtlz:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Variant of DTLZ that minimises the inverse of the base DTLZ functions
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Variant of DTLZ that minimises the negated base DTLZ objectives (-f_i),
+    turning triangular Pareto fronts into inverted-triangular ones.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -3122,13 +4345,19 @@ suite_minus_dtlz:
   - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Hisao Ishibuchi
+    - Yu Setoguchi
+    - Hiroyuki Masuda
+    - Yusuke Nojima
     link:
       type: null
       url: https://doi.org/10.1109/TEVC.2016.2587749
-    title: Minus DTLZ / Minus WFG
-    type: null
-  source: null
+    title: Performance of Decomposition-Based Many-Objective Algorithms Strongly Depends
+      on Pareto Front Shapes
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3140,8 +4369,13 @@ suite_minus_wfg:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Variant of WFG that minimises the inverse of the base WFG functions
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Variant of WFG in which each objective of the base WFG functions is
+    multiplied by -1 (negated), giving inverted-triangular Pareto fronts.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -3162,13 +4396,19 @@ suite_minus_wfg:
   - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Hisao Ishibuchi
+    - Yu Setoguchi
+    - Hiroyuki Masuda
+    - Yusuke Nojima
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1109/TEVC.2016.2587749
-    title: Minus DTLZ / Minus WFG
+    title: Performance of Decomposition-Based Many-Objective Algorithms Strongly Depends
+      on Pareto Front Shapes
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3185,7 +4425,10 @@ suite_mmopp:
     hard: 'yes'
     number: null
     type: unknown
-  description: null
+  description: '12 multimodal multi-objective path-planning problems (CEC 2021) on
+    40x40, 50x50 and 84x84 grid maps, with start/goal cells, obstacles, red areas
+    and per-cell cost vectors; problems 11-12 add yellow must-pass areas. Note: the
+    technical report download link is CAPTCHA-gated.'
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -3201,7 +4444,6 @@ suite_mmopp:
   - 3
   - 4
   - 5
-  - 6
   - 7
   problems: null
   references:
@@ -3209,31 +4451,38 @@ suite_mmopp:
     link:
       type: null
       url: http://www5.zzu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1327567121&wbfileid=4764412
-    title: MMOPP technical report
-    type: null
+    title: Problem Definitions and Evaluation Criteria for the CEC 2021 on Multimodal
+      Multiobjective Path Planning Optimization
+    type: definition
   source: null
-  tags: null
+  tags:
+  - path
   type: suite
   variables:
-  - dim: 0
+  - dim: null
     type: unknown
 suite_modact:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
-    number: null
-    type: unknown
+    number:
+    - 7
+    - 8
+    - 9
+    - 10
+    type: function
   description: Realistic Constrained Multi-Objective Optimization Benchmark Problems
     from Design.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - 20ms
   fidelity_levels: null
   implementations:
-  - impl_pymoo
   - impl_modact
+  - impl_pymoo
   long_name: multiobjective design of actuators
   modality: null
   name: MODAct
@@ -3245,11 +4494,14 @@ suite_modact:
   - 5
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Cyril Picard
+    - Jürg Schiffmann
     link:
       type: null
       url: https://doi.org/10.1109/TEVC.2020.3020046
-    title: MODAct
+    title: Realistic Constrained Multiobjective Optimization Benchmark Problems From
+      Design
     type: null
   source:
   - real-world
@@ -3258,20 +4510,20 @@ suite_modact:
   variables:
   - dim: 20
     type: continuous
-  - dim: 20
-    type: integer
 suite_morepo:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
   - equality: null
-    hard: unknown
+    hard: 'yes'
     number: null
-    type: unknown
-  description: null
+    type: linear
+  description: Repository of about 17,800 multi-objective combinatorial/(mixed-)integer
+    linear instances from 10 contributions, covering facility location, assignment,
+    TSP, MILP, knapsack, production planning, Minkowski sum and ILP problem classes.
   dynamic_type:
-  - unknown
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
@@ -3280,41 +4532,128 @@ suite_morepo:
   modality: null
   name: MOrepo
   noise_type:
-  - unknown
+  - none
   objectives:
   - 2
+  - 3
+  - 4
+  - 5
   problems: null
-  references: null
-  source: null
+  references:
+  - authors:
+    - Lars Relund Nielsen
+    link:
+      type: null
+      url: https://github.com/MCDMSociety/MOrepo
+    title: Multi-Objective Optimization Repository (MOrepo)
+    type: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
-  - dim: 0
-    type: unknown
+  - dim:
+      max: null
+      min: 1
+    type: binary
+  - dim:
+      max: null
+      min: 1
+    type: continuous
+  - dim:
+      max: null
+      min: 1
+    type: integer
+suite_optimization_of_a_spoiler_ice_airfoil_model:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: 'no'
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: null
+    number: 2
+    type: box
+  description: 'When operating in cold climate, the performance of the wind turbines
+    can be reduced by icing. In an extreme condition, heavy icing can even lead to
+    a complete stop of the turbine. Icing is also a risky condition for airplane wings
+    since it may induce flow separation at a small angles of attack, which then might
+    lead to stall and consequently loss of lift. Ice accretion is a complex process
+    which depends on both aerodynamics and thermodynamics. The process is affected
+    by many parameters, for instance, ambient temperature, surface properties, relative
+    speed of the airfoil, and the time span over which the icing event takes place.
+    As a result, numerous possibilities for an ice profile exist. Bragg et al. categorized
+    the leading-edge ice on the airfoils into four types: roughness, horn, streamwise,
+    and spanwise-ridge ice. The main characteristic of the horn ice is the presence
+    of the large protuberances which induce a large flow separation downstream of
+    the ice, and hence dramatically affect the aerodynamic performance, including
+    the lift, drag and moment coefficients. On the other hand, streamwise ice is smoothly
+    formed along the streamlines and is less dangerous in the sense of having adverse
+    effects on the aerodynamic performance.'
+  dynamic_type:
+  - none
+  evaluation_time:
+  - The authors disclose it takes 1 hour.
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_optimization_of_a_spoiler_ice_airfoil_model
+  long_name: Optimization of a spoiler-ice airfoil model
+  modality: null
+  name: Optimization of a spoiler-ice airfoil model
+  noise_type:
+  - none
+  objectives: null
+  problems: null
+  references:
+  - authors: []
+    link: null
+    title: 'Y. Morita, S. Rezaeiravesh, N. Tabatabaei, R. Vinuesa, K. Fukagata, and
+      P. Schlatter, “Applying Bayesian Optimization with Gaussian Process Regression
+      to Computational Fluid Dynamics Problems,” Journal of Computational Physics,
+      vol. 449, p. 110788, Jan. 2022, doi: 10.1016/j.jcp.2021.110788.'
+    type: null
+  source:
+  - real-world
+  tags: null
+  type: suite
+  variables:
+  - dim: null
+    type: continuous
 suite_pbo:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: Suite of 25 binary optimization problems
+  constraints: []
+  description: Suite of pseudo-Boolean (binary) optimization problems; 23 problems
+    (F1-F23) in the original paper, extended to 25 in IOHexperimenter.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations:
   - impl_iohexperimenter
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: PBO
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Carola Doerr
+    - Furong Ye
+    - Naama Horesh
+    - Hao Wang
+    - Ofer M. Shir
+    - Thomas Bäck
     link:
       type: null
-      url: https://dl.acm.org/doi/pdf/10.1145/3319619.3326810
-    title: PBO benchmarks
+      url: https://doi.org/10.1145/3319619.3326810
+    title: Benchmarking discrete optimization heuristics with IOHprofiler
     type: null
   source:
   - artificial
@@ -3329,8 +4668,14 @@ suite_porkchop:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Energy (delta-v) required for an interplanetary transfer as a function
+    of departure and arrival time, computed by solving Lambert's problem (poliastro);
+    periodic planetary motion gives porkchop-shaped multimodal landscapes.
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -3345,12 +4690,18 @@ suite_porkchop:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Shuaiqun Pan
+    - Diederick Vermetten
+    - Manuel López-Ibáñez
+    - Thomas Bäck
+    - Hao Wang
     link:
       type: null
       url: https://doi.org/10.1109/CEC65147.2025.11042973
-    title: Porkchop plot interplanetary trajectory benchmark
-    type: null
+    title: Transfer Learning of Surrogate Models via Domain Affine Transformation
+      Across Synthetic and Real-World Benchmarks
+    type: definition
   source:
   - real-world
   tags: null
@@ -3362,10 +4713,18 @@ suite_re:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: 16 bound-constrained real-world-inspired multi-objective problems (RE2-4-1
+    to RE9-7-1), including 4 mixed-integer problems and 1 integer problem; original
+    constraints are turned into a constraint-violation objective. A companion set
+    of 8 constrained CRE problems is also provided.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - negligible
   fidelity_levels: null
   implementations:
   - impl_reproblems
@@ -3377,10 +4736,7 @@ suite_re:
   - 2
   - 3
   - 4
-  - 5
   - 6
-  - 7
-  - 8
   - 9
   problems: null
   references:
@@ -3388,9 +4744,9 @@ suite_re:
     - Ryoji Tanabe
     - Hisao Ishibuchi
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1016/j.asoc.2020.106078
-    title: Easy-to-evaluate real-world multi-objective optimization problems
+    title: An easy-to-use real-world multi-objective optimization problem suite
     type: null
   source:
   - real-world-like
@@ -3398,25 +4754,28 @@ suite_re:
   type: suite
   variables:
   - dim:
-      max: 7
+      max: 4
       min: 2
-    type: continuous
+    type: integer
   - dim:
       max: 7
       min: 2
-    type: integer
+    type: continuous
 suite_rwmvop:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: 'no'
     hard: 'yes'
     number: null
-    type: unknown
-  description: null
+    type: function
+  description: 'Eight mixed-variable engineering problems: welded beam (cases A, B),
+    pressure vessel (cases A, B, C, D), coil spring and thermal insulation system.'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - 1 millisecond
+  - 40 milliseconds
   fidelity_levels: null
   implementations: null
   long_name: null
@@ -3427,12 +4786,17 @@ suite_rwmvop:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Tianjun Liao
+    - Krzysztof Socha
+    - Marco A. Montes de Oca
+    - Thomas Stützle
+    - Marco Dorigo
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1109/TEVC.2013.2281531
-    title: RWMVOP
-    type: null
+    title: Ant Colony Optimization for Mixed-Variable Optimization Problems
+    type: use
   source:
   - real-world
   tags: null
@@ -3454,9 +4818,13 @@ suite_sbox_cost:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: problems from BBOB but allows instances with the optimum close to the
-    boundary
+    boundary; strict box constraints (no evaluation outside [-5,5]^n).
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
@@ -3465,19 +4833,33 @@ suite_sbox_cost:
   long_name: null
   modality:
   - multimodal
+  - unimodal
   name: SBOX-COST
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Mădălina-Andreea Mitran
+    - Anna V. Kononova
+    - Fabio Caraffini
+    - Daniela Zaharie
     link:
       type: null
       url: https://doi.org/10.48550/arXiv.2305.12221
-    title: SBOX-COST
-    type: null
-  source: null
+    title: Patterns of Convergence and Bound Constraint Violation in Differential
+      Evolution on SBOX-COST Benchmarking Suite
+    type: use
+  - authors: []
+    link:
+      type: website
+      url: https://sbox-cost.github.io/
+    title: SBOX-COST benchmark suite (GECCO 2023 workshop)
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3489,7 +4871,11 @@ suite_sdp:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
   description: null
   dynamic_type:
   - dynamic
@@ -3497,29 +4883,32 @@ suite_sdp:
   fidelity_levels: null
   implementations: null
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: SDP
   noise_type:
-  - unknown
+  - none
   objectives:
   - 2
   - 3
   - 4
   - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Shouyong Jiang
+    - Marcus Kaiser
+    - Shengxiang Yang
+    - Stefanos Kollias
+    - Natalio Krasnogor
     link:
       type: null
       url: https://doi.org/10.1109/TCYB.2019.2896021
-    title: SDP dynamic multi-objective benchmark
+    title: A Scalable Test Suite for Continuous Dynamic Multiobjective Optimization
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
@@ -3527,11 +4916,50 @@ suite_sdp:
       max: null
       min: 1
     type: continuous
+suite_shape_optimization_of_a_diverging_channel:
+  allows_partial_evaluation: 'no'
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints: []
+  description: The objective of this section is to efficiently obtain the optimal
+    shape of the upper wall of a channel so that a target β along the edge of the
+    Turbulent Boundary Layer over the lower wall is achieved.
+  dynamic_type:
+  - none
+  evaluation_time: null
+  fidelity_levels: null
+  implementations: null
+  long_name: null
+  modality: null
+  name: Shape optimization of a diverging channel
+  noise_type: null
+  objectives: null
+  problems: null
+  references: null
+  source:
+  - real-world
+  tags: null
+  type: suite
+  variables:
+  - dim: null
+    type: continuous
 suite_submodular:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
+  constraints:
+  - equality: null
+    hard: 'no'
+    number:
+      max: 1
+      min: 0
+    type: function
+  - equality: null
+    hard: 'no'
+    number:
+      max: 1
+      min: 0
+    type: linear
   description: set of graph-based submodular optimization problems from 4 problem
     types
   dynamic_type: null
@@ -3542,16 +4970,28 @@ suite_submodular:
   long_name: null
   modality: null
   name: Submodular Optimization
-  noise_type: null
+  noise_type:
+  - noisy
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - Frank Neumann
+    - Aneta Neumann
+    - Chao Qian
+    - Viet Anh Do
+    - Jacob de Nobel
+    - Diederick Vermetten
+    - Saba Sadeghi Ahouei
+    - Furong Ye
+    - Hao Wang
+    - Thomas Bäck
     link:
       type: null
-      url: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10254181
-    title: Submodular optimization benchmark
+      url: https://doi.org/10.1109/CEC53210.2023.10254181
+    title: Benchmarking Algorithms for Submodular Optimization Problems Using IOHProfiler
     type: null
   source:
   - artificial
@@ -3567,20 +5007,20 @@ suite_tulipa_energy:
   can_evaluate_objectives_independently: null
   code_examples: null
   constraints:
-  - equality: null
+  - equality: some
     hard: 'yes'
     number: null
-    type: unknown
-  - equality: null
-    hard: some
-    number: null
-    type: unknown
+    type: linear
   description: Determine the optimal investment and operation decisions for different
     assets in the energy system (production, consumption, conversion, storage, transport)
-    while minimizing loss of load. Modelled as a potentially very large linear program
-    with multiple fidelity levels.
+    while minimizing investment, fixed and expected operational costs (optionally
+    with a mean-CVaR term). Modelled as a potentially very large linear program, or
+    MILP when integer investment/unit-commitment features are enabled, with flexible
+    temporal resolution.
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - hours
+  - minutes
   fidelity_levels:
   - 1
   - 2
@@ -3588,10 +5028,11 @@ suite_tulipa_energy:
   - impl_tulipa
   long_name: TulipaEnergyModel.jl
   modality:
+  - multimodal
   - unimodal
   name: TulipaEnergy
   noise_type:
-  - parameter
+  - none
   objectives:
   - 1
   problems: null
@@ -3604,21 +5045,98 @@ suite_tulipa_energy:
     type: null
   source:
   - real-world
-  tags: null
+  tags:
+  - stochastic programming
   type: suite
   variables:
   - dim:
       max: null
       min: 1
+    type: binary
+  - dim:
+      max: null
+      min: 1
     type: continuous
+  - dim:
+      max: null
+      min: 1
+    type: integer
+suite_vae_molecule_generation:
+  allows_partial_evaluation: unknown
+  can_evaluate_objectives_independently: null
+  code_examples: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: unknown
+  description: 'The goal of drug and material design is to identify novel molecules
+    that have certain desirable properties. We view this as an optimization problem,
+    in which we are searching for the molecules that maximize our quantitative desiderata.
+
+
+    Making and testing new compounds are costly and time-consuming, and the number
+    of potential candidates is overwhelming. Only about 10^8 substances have ever
+    been synthesized, whereas the range of potential drug-like molecules is estimated
+    to be between 10^23 and 10^60. Virtual screening can be used to speed up this
+    search. Virtual libraries containing thousands to hundreds of millions of candidates
+    can be assayed with first-principles simulations or statistical predictions based
+    on learned proxy models, and only
+
+    the most promising leads are selected and tested experimentally.
+
+
+    Ways to assess the generated molecules are the water−octanol partition coefficient
+    (logP), the synthetic accessibility score (SAS), and Quantitative Estimation of
+    Drug-likeness (QED), which ranges in value between 0 and 1, with higher values
+    indicating that the molecule is more drug-like.'
+  dynamic_type:
+  - none
+  evaluation_time: null
+  fidelity_levels:
+  - 1
+  - 2
+  implementations:
+  - impl_vae_molecule_generation
+  long_name: null
+  modality: null
+  name: VAE Molecule Generation
+  noise_type:
+  - none
+  objectives: null
+  problems: null
+  references:
+  - authors: []
+    link:
+      type: null
+      url: https://doi.org/10.1039/c9sc04026a
+    title: VAE Molecule Generation
+    type: null
+  source:
+  - real-world
+  tags:
+  - form-submission
+  type: suite
+  variables:
+  - dim: null
+    type: unknown
 suite_vehicle_dynamics:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: '5 single-objective problems (y1-y5: braking distance for different
+    tyre/load settings) over 2 ABS control parameters, with x1 in [-5, 6] and x2 in
+    [-5, 4]. Data come from fully enumerated simulations on a 0.1-resolution grid
+    (111 x 91 = 10,101 points); continuous inputs are rounded to the nearest grid
+    point. The data can also serve as a multi-objective benchmark with up to 5 objectives.'
   dynamic_type: null
-  evaluation_time: null
+  evaluation_time:
+  - negligible (lookup table); original simulation ~15 minutes
   fidelity_levels: null
   implementations:
   - impl_vehicle_dynamics
@@ -3626,16 +5144,23 @@ suite_vehicle_dynamics:
   modality:
   - multimodal
   name: VehicleDynamics
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 1
   problems: null
   references:
-  - authors: []
+  - authors:
+    - André Thomaser
+    - Marc-Eric Vogt
+    - Thomas Bäck
+    - Anna V. Kononova
     link:
-      type: null
-      url: https://www.scitepress.org/Papers/2023/121580/121580.pdf
-    title: VehicleDynamics benchmark
+      type: doi
+      url: https://doi.org/10.5220/0012158000003595
+    title: 'Real-World Optimization Benchmark from Vehicle Dynamics: Specification
+      of Problems in 2D and Methodology for Transferring (Meta-)Optimized Algorithm
+      Parameters'
     type: null
   source:
   - real-world
@@ -3648,17 +5173,26 @@ suite_wfg:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
-  dynamic_type: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Nine problems WFG1-WFG9 built from shape and transformation functions;
+    n = k position parameters + l distance parameters, scalable in the number of objectives.
+  dynamic_type:
+  - none
   evaluation_time: null
   fidelity_levels: null
   implementations:
   - impl_pymoo
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: WFG
-  noise_type: null
+  noise_type:
+  - none
   objectives:
   - 2
   - 3
@@ -3677,31 +5211,39 @@ suite_wfg:
     - Luigi Barone
     - Lyndon While
     link:
-      type: null
+      type: doi
       url: https://doi.org/10.1109/TEVC.2005.861417
     title: A review of multiobjective test problems and a scalable test problem toolkit
-    type: null
-  source: null
+    type: definition
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
   - dim:
       max: null
-      min: 1
+      min: 2
     type: continuous
 suite_zdt:
   allows_partial_evaluation: null
   can_evaluate_objectives_independently: null
   code_examples: null
-  constraints: null
-  description: null
+  constraints:
+  - equality: null
+    hard: 'yes'
+    number: null
+    type: box
+  description: Six bi-objective test functions (ZDT1-6) featuring convex, non-convex,
+    disconnected, multimodal, deceptive and non-uniform Pareto fronts
   dynamic_type: null
   evaluation_time: null
   fidelity_levels: null
   implementations:
   - impl_pymoo
   long_name: null
-  modality: null
+  modality:
+  - multimodal
+  - unimodal
   name: ZDT
   noise_type: null
   objectives:
@@ -3717,7 +5259,8 @@ suite_zdt:
       url: https://doi.org/10.1162/106365600568202
     title: 'Comparison of multiobjective evolutionary algorithms: empirical results'
     type: null
-  source: null
+  source:
+  - artificial
   tags: null
   type: suite
   variables:
